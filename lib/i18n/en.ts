@@ -125,10 +125,6 @@ export const en = {
     openPlanner: "Open the trip planner",
     sampleNote:
       "Sample outlines only. Confirm current advisories, access and routes before travel.",
-    senseEyebrow: "A sense of place",
-    senseTitle1: "Small on the map.",
-    senseTitle2: "Room for a thousand stories.",
-    senseNote: "An invitation to explore, not a measure of distance.",
     prepEyebrow: "A thoughtful journey starts here",
     prepTitle1: "A little preparation.",
     prepTitle2: "A more considered trip.",
@@ -403,11 +399,11 @@ export const en = {
     cta: "Explore destinations",
   },
   map: {
-    label: "Illustrative Burundi destination map, not to scale",
-    chooseDeparture: "Choose a point of departure",
-    explorePlace: "Explore this place",
-    explorePrefix: "Explore",
-    note: "Illustrative map · Not to scale · Not for navigation",
+    title: "Explore Burundi’s five provinces",
+    intro: "Select a province to find featured destinations.",
+    chooseProvince: "Choose a province",
+    featuredPlaces: "Featured destinations",
+    note: "Simplified administrative boundaries · Map for trip inspiration",
   },
 };
 

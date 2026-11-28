@@ -124,10 +124,6 @@ export const fr = {
     openPlanner: "Ouvrir le planificateur",
     sampleNote:
       "Simples exemples. Confirmez les avis, accès et itinéraires en vigueur avant de voyager.",
-    senseEyebrow: "Un sens du lieu",
-    senseTitle1: "Petit sur la carte.",
-    senseTitle2: "De la place pour mille histoires.",
-    senseNote: "Une invitation à explorer, pas une mesure de distance.",
     prepEyebrow: "Un voyage réfléchi commence ici",
     prepTitle1: "Un peu de préparation.",
     prepTitle2: "Un voyage plus réfléchi.",
@@ -410,10 +406,11 @@ export const fr = {
     cta: "Explorer les destinations",
   },
   map: {
-    label: "Carte illustrative des destinations du Burundi, pas à l’échelle",
-    chooseDeparture: "Choisissez un point de départ",
-    explorePlace: "Explorer ce lieu",
-    explorePrefix: "Explorer",
-    note: "Carte illustrative · Pas à l’échelle · Pas pour la navigation",
+    title: "Explorez les cinq provinces du Burundi",
+    intro:
+      "Sélectionnez une province pour découvrir les destinations proposées.",
+    chooseProvince: "Choisissez une province",
+    featuredPlaces: "Destinations à découvrir",
+    note: "Limites administratives simplifiées · Carte pour préparer une visite",
   },
 } satisfies Dictionary;

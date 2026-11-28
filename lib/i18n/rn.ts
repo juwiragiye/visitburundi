@@ -126,10 +126,6 @@ export const rn = {
     openPlanner: "Ukingure gutegura urugendo",
     sampleNote:
       "Akarorero gusa. Emeza impanuro, uko winjira n'inzira imbere yo kugenda.",
-    senseEyebrow: "Ukumenya ikibanza",
-    senseTitle1: "Kadodo ku ikarita.",
-    senseTitle2: "Akaranga k'inkuru igihumbi.",
-    senseNote: "Ubutumire bwo kuraba, si igipimo c'intera.",
     prepEyebrow: "Urugendo rwitondewe rutangurira aha",
     prepTitle1: "Akateguro gake.",
     prepTitle2: "Urugendo rwitondewe.",
@@ -406,10 +402,10 @@ export const rn = {
     cta: "Raba ahantu",
   },
   map: {
-    label: "Ikarita y'akarorero y'ahantu h'Uburundi, itari ku gipimo",
-    chooseDeparture: "Hitamwo aho utangurira",
-    explorePlace: "Raba iki kibanza",
-    explorePrefix: "Raba",
-    note: "Ikarita y'akarorero · Itari ku gipimo · Si iyo kuyobora",
+    title: "Menya intara zitanu z’Uburundi",
+    intro: "Hitamwo intara kugira ubone ahantu ho gutemberera.",
+    chooseProvince: "Hitamwo intara",
+    featuredPlaces: "Aho wotemberera",
+    note: "Imbibe z’intara zerekanywe mu buryo bworoshe · Ikarata yo gutegura urugendo",
   },
 } satisfies Dictionary;

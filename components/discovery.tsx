@@ -4,7 +4,7 @@ import {
   destinationLabel,
   experienceCopy,
 } from "@/lib/i18n/preview-content";
-import { useState, useOptimistic, useTransition } from "react";
+import { useOptimistic, useTransition } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "@/components/localized-link";
 import { Search, ArrowRight, SlidersHorizontal, MapPin } from "lucide-react";
@@ -264,85 +264,5 @@ export function DestinationExplorer() {
         </div>
       )}
     </>
-  );
-}
-// Phase 2: replace this schematic with a real mapping/geocoding adapter.
-export function BurundiMap() {
-  const locale = useLocale();
-  const [selected, setSelected] = useState(destinations[0]);
-  const t = useTranslations();
-  const selectedCopy = destinationCopy(locale, selected);
-  return (
-    <div className="grid items-center gap-10 lg:grid-cols-2">
-      <div className="relative rounded-3xl bg-[#e9e7d8] p-6">
-        <svg viewBox="0 0 100 100" className="mx-auto max-h-[430px] w-full">
-          <path
-            d="M30 12 47 8 60 12 70 8 77 20 87 30 82 48 86 60 78 79 64 92 48 88 39 76 28 65 22 48 19 32Z"
-            fill="#c9d3bc"
-            stroke="#879b7d"
-            strokeWidth=".5"
-          />
-          <path d="M22 48Q20 68 39 83L43 76 30 56Z" fill="#92b5b2" />
-          <path
-            d="M30 18Q40 30 39 46T53 78M55 14Q67 38 57 54T65 85"
-            stroke="#fff"
-            strokeOpacity=".4"
-            strokeWidth="1"
-            fill="none"
-          />
-          {destinations.map((d) => (
-            <a
-              href={localizedPath(locale, `/destinations/${d.slug}`)}
-              key={d.slug}
-              aria-label={`${t.map.explorePrefix} ${destinationCopy(locale, d).name}`}
-              onFocus={() => setSelected(d)}
-              onMouseEnter={() => setSelected(d)}
-            >
-              <circle
-                cx={d.mapPoint.x}
-                cy={d.mapPoint.y}
-                r="4.5"
-                fill="transparent"
-              />
-              <circle
-                cx={d.mapPoint.x}
-                cy={d.mapPoint.y}
-                r="2"
-                fill={selected.slug === d.slug ? "#a63c2d" : "#173e32"}
-                stroke="#faf7f0"
-                strokeWidth=".8"
-              />
-              <title>{destinationCopy(locale, d).name}</title>
-            </a>
-          ))}
-        </svg>
-        <p className="mt-3 text-center text-xs text-earth">{t.map.note}</p>
-      </div>
-      <div>
-        <p className="text-xs font-semibold tracking-widest text-warm-red uppercase">
-          {t.map.chooseDeparture}
-        </p>
-        <h3 className="mt-4 font-display text-4xl">{selectedCopy.name}</h3>
-        <p className="mt-4 text-earth">{selectedCopy.summary}</p>
-        <Link
-          href={`/destinations/${selected.slug}`}
-          className="mt-6 inline-flex min-h-11 items-center gap-3 font-semibold"
-        >
-          {t.map.explorePlace} <ArrowRight size={18} />
-        </Link>
-        <div className="mt-8 grid grid-cols-2 gap-2">
-          {destinations.map((d) => (
-            <button
-              key={d.slug}
-              onClick={() => setSelected(d)}
-              aria-pressed={selected.slug === d.slug}
-              className={`rounded-lg px-3 py-3 text-left text-xs ${selected.slug === d.slug ? "bg-forest text-white" : "bg-white text-forest hover:bg-sage"}`}
-            >
-              {destinationCopy(locale, d).name}
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
   );
 }

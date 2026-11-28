@@ -13,7 +13,6 @@ export type Destination = {
   practicalNotes: string[];
   imageKey: ImageKey;
   image: string;
-  mapPoint: { x: number; y: number };
 };
 // Phase 2: replace this typed local collection with a reviewed CMS adapter.
 const records: Omit<Destination, "image">[] = [
@@ -46,10 +45,6 @@ const records: Omit<Destination, "image">[] = [
       "No admission prices, opening hours or transport times are confirmed in this preview.",
     ],
     imageKey: "lake",
-    mapPoint: {
-      x: 27,
-      y: 48,
-    },
   },
   {
     slug: "kibira-national-park",
@@ -80,10 +75,6 @@ const records: Omit<Destination, "image">[] = [
       "No admission prices, opening hours or transport times are confirmed in this preview.",
     ],
     imageKey: "forest",
-    mapPoint: {
-      x: 39,
-      y: 23,
-    },
   },
   {
     slug: "ruvubu-national-park",
@@ -114,10 +105,6 @@ const records: Omit<Destination, "image">[] = [
       "No admission prices, opening hours or transport times are confirmed in this preview.",
     ],
     imageKey: "savanna",
-    mapPoint: {
-      x: 72,
-      y: 35,
-    },
   },
   {
     slug: "source-du-nil",
@@ -148,10 +135,6 @@ const records: Omit<Destination, "image">[] = [
       "No admission prices, opening hours or transport times are confirmed in this preview.",
     ],
     imageKey: "hills",
-    mapPoint: {
-      x: 47,
-      y: 72,
-    },
   },
   {
     slug: "gitega",
@@ -182,10 +165,6 @@ const records: Omit<Destination, "image">[] = [
       "No admission prices, opening hours or transport times are confirmed in this preview.",
     ],
     imageKey: "heritage",
-    mapPoint: {
-      x: 57,
-      y: 48,
-    },
   },
   {
     slug: "karera-falls",
@@ -216,10 +195,6 @@ const records: Omit<Destination, "image">[] = [
       "No admission prices, opening hours or transport times are confirmed in this preview.",
     ],
     imageKey: "falls",
-    mapPoint: {
-      x: 70,
-      y: 69,
-    },
   },
   {
     slug: "rusizi-national-park",
@@ -250,10 +225,6 @@ const records: Omit<Destination, "image">[] = [
       "No admission prices, opening hours or transport times are confirmed in this preview.",
     ],
     imageKey: "wetland",
-    mapPoint: {
-      x: 22,
-      y: 39,
-    },
   },
   {
     slug: "gishora",
@@ -284,10 +255,6 @@ const records: Omit<Destination, "image">[] = [
       "No admission prices, opening hours or transport times are confirmed in this preview.",
     ],
     imageKey: "drums",
-    mapPoint: {
-      x: 58,
-      y: 40,
-    },
   },
   {
     slug: "nyakazu",
@@ -318,10 +285,6 @@ const records: Omit<Destination, "image">[] = [
       "No admission prices, opening hours or transport times are confirmed in this preview.",
     ],
     imageKey: "canyon",
-    mapPoint: {
-      x: 77,
-      y: 76,
-    },
   },
   {
     slug: "lake-rwihinda",
@@ -352,10 +315,6 @@ const records: Omit<Destination, "image">[] = [
       "No admission prices, opening hours or transport times are confirmed in this preview.",
     ],
     imageKey: "rwihinda",
-    mapPoint: {
-      x: 61,
-      y: 15,
-    },
   },
 ];
 export const destinations: Destination[] = records.map((item) => ({

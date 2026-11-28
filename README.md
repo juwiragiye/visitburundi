@@ -27,7 +27,7 @@ Preview indexing is disabled with noindex metadata and a crawl block in `robots.
 ## Placeholder content to replace
 
 - [x] Remaining landscape illustrations: replaced with licensed, location-verified photography from Wikimedia Commons, recorded in `public/images/CREDITS.md`.
-- [ ] Illustrative map and approximate pin locations (not to scale, not navigation).
+- [x] Replaced the illustrative map with the five current provinces and a province-by-province guide to featured places.
 - [ ] Draft About/vision copy and roadmap: obtain stakeholder approval.
 - [ ] Sample itineraries: editorial examples, not bookable offers or confirmed routes.
 - [ ] Contact and newsletter forms validate locally and never send or retain submissions. Connect the submit handlers in `components/forms.tsx` to a server action/email service in Phase 2.
@@ -43,7 +43,7 @@ Preview indexing is disabled with noindex metadata and a crawl block in `robots.
 - [ ] All travel advisories and regional restrictions before using a sample itinerary, especially parks and border areas.
 - [ ] Entry rules for each travel document, health requirements, transport options, connectivity, and payment availability with official providers.
 - [ ] Cultural interpretation, spelling, museum access, and performance permissions with local custodians.
-- [ ] Administrative names after boundary changes: preview uses broad geographic regions, not formal provinces.
+- [ ] Verify destination-level locations and access points before publishing any navigational pins. Destination cards use broad geographic regions, while the map uses the current administrative provinces.
 - [ ] Quick facts and all source links again before public launch. No numeric visitor claims, prices, phone numbers, testimonials, endorsements, or partner logos are included.
 
 ## Sources and editorial assumptions
@@ -60,12 +60,18 @@ Sources checked during implementation (9 November 2026):
 
 Season filters are broad planning suggestions, not live conditions or guarantees. Trip dates are an optional planning cue, not an availability search. Day assignments are editable, and no driving times or route feasibility are implied. All ten destinations now use locally downloaded, licensed Burundi photographs; see `public/images/CREDITS.md`. Cookie choice is a local demo preference: no tracking or analytics runs. Trip data is stored only in this browser, with graceful storage failure handling.
 
+## Province map
+
+The homepage shows Buhumuza, Bujumbura, Burunga, Butanyerera and Gitega, the five provinces defined by [Organic Law No. 1/05 of 16 March 2023](https://www.ceniburundi.bi/wp-content/uploads/2024/06/LOI-n%C2%B05-du-16-mars-2023DETERMINATION-ET-DELIMITATION-DES-PROVINCES-COMMUNES-ZONES-ET-QUARTIERS.pdf) and implemented in 2025. The locally stored map paths use the Bureau de Centralisation de Géomatique / UN OCHA [Burundi COD-AB v02 administrative level 1 polygons](https://data.humdata.org/dataset/63148f32-4505-433d-b8ea-1fd8088b4bdf), valid 7 July 2026 and licensed [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/). VisitBurundi projected and simplified the polygons for display and added label positions. Map paths include inland-water administrative boundaries where present in the source.
+
+The destination lists highlight places associated with each province. Some sites span more than one province. The map does not assign coordinates or establish access points, driving routes or travel times.
+
 ## Phase 2 suggestions
 
 - CMS with reviewed, attributed destination content and multilingual editorial workflow.
 - Verified partner listings and booking integration.
 - Database-backed itineraries and optional accounts with privacy controls.
-- Real map/geocoding and route feasibility checks.
+- Destination geocoding and route feasibility checks.
 - French and Kirundi translations reviewed by native speakers.
 - Real contact/newsletter delivery with consent, abuse prevention and retention policy.
 

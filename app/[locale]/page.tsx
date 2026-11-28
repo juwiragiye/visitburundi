@@ -15,7 +15,8 @@ import {
 } from "lucide-react";
 import { Container, Section, Eyebrow, ButtonLink } from "@/components/ui";
 import { Reveal } from "@/components/ui/interactive";
-import { IntentSearch, BurundiMap } from "@/components/discovery";
+import { IntentSearch } from "@/components/discovery";
+import { BurundiMap } from "@/components/burundi-map";
 import { DestinationCard } from "@/components/destination-card";
 import { ItineraryCard } from "@/components/itinerary-card";
 import { Newsletter } from "@/components/forms";
@@ -227,14 +228,11 @@ export default async function Home({
       </Section>
       <Section>
         <Container>
-          <div className="mb-10 text-center">
-            <Eyebrow>{t.home.senseEyebrow}</Eyebrow>
-            <h2 className="font-display text-5xl sm:text-6xl">
-              {t.home.senseTitle1}
-              <br />
-              <em className="text-warm-red">{t.home.senseTitle2}</em>
+          <div className="mb-8">
+            <h2 className="font-display text-5xl text-forest sm:text-6xl">
+              {t.map.title}
             </h2>
-            <p className="mt-4 text-sm text-earth">{t.home.senseNote}</p>
+            <p className="mt-3 text-sm text-earth">{t.map.intro}</p>
           </div>
           <BurundiMap />
         </Container>
