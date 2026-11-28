@@ -1,6 +1,24 @@
 # VisitBurundi — Phase 1 preview
 
-A stakeholder preview of a national tourism discovery and trip-planning platform. Editorial content, illustrative artwork, and local-only interactions; no backend, database, authentication, or booking. The vision is draft copy, not a government endorsement.
+VisitBurundi is a Phase 1 stakeholder preview for discovering Burundi and drafting a trip. It uses curated editorial content, stakeholder-supplied photography and browser-only interactions. Phase 1 has no backend, accounts, bookings or live form submissions.
+
+## What’s in the preview
+
+| Area                   | Current experience                                                                                                                                                                          |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Home and discovery     | Browse the interactive five-province map and featured places. Search and filter ten destinations, and explore themed experiences.                                                           |
+| Trip planner           | Start from a blank trip or load one of three editable samples covering the lakeshore, living culture or southern landscapes. Assign stops to days and keep the trip in the current browser. |
+| Visitor information    | Read general guidance on planning a visit and the draft project vision. Verify with official sources before you travel.                                                                     |
+| Contact and newsletter | Try the contact form or the newsletter form on the homepage and in the footer. Both validate locally and neither sends nor retains submissions.                                             |
+| Social channels        | The footer names Instagram and Facebook as upcoming channels. Approved profile URLs are pending.                                                                                            |
+| Languages              | The preview is available under `/en`, `/fr` and `/rn`. Fuller destination descriptions and practical guidance are marked as English where translations are pending.                         |
+
+## Next steps
+
+1. **Before sharing the stakeholder preview**, build and test the candidate, deploy it to Vercel with preview indexing controls in place, and check the deployed homepage, map, planner and forms. Collect stakeholder feedback on the editorial direction and visitor journey.
+2. **Before public launch**, close the content and verification checklists below. Prioritize photo rights, practical travel guidance, itinerary feasibility, French and Kirundi review, and approval of the vision and legal copy. Add approved social URLs when available.
+3. **When the public domain is approved**, configure the production origin and verify canonical URLs, language alternates and social images. Update the indexing controls and advertise the sitemap once the public site is ready. Check mobile performance with Lighthouse and address any remaining accessibility issues.
+4. **In Phase 2**, scope live contact and newsletter delivery, including consent, abuse prevention and retention. Assess a CMS, verified partner listings, optional accounts and cross-device trip persistence, destination geocoding, route checks and booking separately.
 
 ## Setup
 
@@ -20,7 +38,7 @@ Node.js 22.18+ (or Node.js 24 LTS), npm. Run `npm ci`, then `npm run dev` and op
 
 1. Import the GitHub repository into Vercel.
 2. Next.js is auto-detected. Leave the root directory at the repository root and keep default npm/build settings.
-3. Deploy. No manual environment configuration is required. Vercel preview URLs are used for metadata when available. Local metadata falls back to localhost.
+3. Deploy with the default settings. Site URL helpers use Vercel host variables when available and fall back to localhost for local builds. Check social-image URLs on the deployed preview.
 
 Preview indexing is disabled with noindex metadata and a crawl block in `robots.ts`. At launch, set the approved public origin in `lib/site.ts`, review the localized pages and their canonical and hreflang tags, remove the preview crawl block and noindex metadata, and advertise the sitemap in robots.txt. Until then, the SEO Lighthouse score may reflect the intentional noindex policy.
 
@@ -29,18 +47,16 @@ Preview indexing is disabled with noindex metadata and a crawl block in `robots.
 - [x] Previous destination and landscape photos: replaced with the stakeholder-supplied image set in `public/images/`.
 - [x] Replaced the illustrative map with the five current provinces and a province-by-province guide to featured places.
 - [ ] Draft About/vision copy and roadmap: obtain stakeholder approval.
-- [ ] Sample itineraries: editorial examples, not bookable offers or confirmed routes.
+- [ ] Sample itineraries: have local reviewers check the three route outlines and keep the examples clearly labeled.
 - [ ] Contact and newsletter forms validate locally and never send or retain submissions. Connect the submit handlers in `components/forms.tsx` to a server action/email service in Phase 2.
-- [ ] Social channels: disabled, labeled placeholder controls until real profiles are approved.
+- [ ] Social channels: the footer lists Instagram and Facebook as placeholders. Add links once the profile URLs are approved.
 - [ ] Privacy, Terms, Cookie copy: placeholders requiring legal review.
 - [ ] French and Kirundi: the navigation, forms, filters, destination summaries, experience cards, and sample itineraries are translated for the preview. Fuller destination descriptions and practical guidance are marked as English. Translate that content before launch.
 
 ## Facts to verify
 
 - [ ] Verify source, creator, usage rights, and depicted location for supplied photographs marked pending in `public/images/CREDITS.md` before public launch.
-
 - [ ] Have native speakers review the French and Kirundi preview copy, including place names, navigation labels and travel wording.
-
 - [ ] Access, permits, opening arrangements, guiding requirements, and seasonal suitability for every destination.
 - [ ] All travel advisories and regional restrictions before using a sample itinerary, especially parks and border areas.
 - [ ] Entry rules for each travel document, health requirements, transport options, connectivity, and payment availability with official providers.
@@ -68,15 +84,6 @@ The homepage shows Buhumuza, Bujumbura, Burunga, Butanyerera and Gitega, the fiv
 
 The destination lists highlight places associated with each province. Some sites span more than one province. The map does not assign coordinates or establish access points, driving routes or travel times.
 
-## Phase 2 suggestions
-
-- CMS with reviewed, attributed destination content and multilingual editorial workflow.
-- Verified partner listings and booking integration.
-- Database-backed itineraries and optional accounts with privacy controls.
-- Destination geocoding and route feasibility checks.
-- French and Kirundi translations reviewed by native speakers.
-- Real contact/newsletter delivery with consent, abuse prevention and retention policy.
-
 ## Validation
 
 - `npm run lint`: ESLint, zero warnings.
@@ -84,12 +91,10 @@ The destination lists highlight places associated with each province. Some sites
 - `npm run format:check`: Prettier formatting.
 - `npm test`: four tests for saved-trip parsing, invalid state, unknown destinations, duplicate IDs and bounded data.
 - `npm run test:ui`: eleven DOM interaction tests for form errors/success, URL filters, intent search, trip persistence, reordering/removal/day changes, sample replacement, blocked storage, clipboard fallback and keyboard tabs.
-- `npm run test:e2e`: Playwright browser checks — no horizontal overflow at 375/768/1280px across all routes, native dialog focus-trap/Escape behavior, and axe automated accessibility (no critical or serious violations). Requires `npx playwright install chromium` first.
+- `npm run test:e2e`: Playwright checks locale switching, province selection, keyboard focus and Escape in dialogs, axe accessibility, and horizontal overflow on selected routes at 375, 768 and 1280 px. Build first and install Chromium with `npx playwright install chromium`.
 - `npm run check:build` (after building): generated HTML inspected for one main landmark and one h1 per page, noindex, image alt attributes and valid local image paths. OG PNG verified at 1200×630; apple icon at 180×180.
 
-**Verification limitation:** the workspace browser-preview launcher injects Vite-only `--host` and `--strictPort` arguments into `next dev`, so the preview server cannot start through that launcher; `next start` serves the production build instead. Playwright (`npm run test:e2e`) now covers viewport overflow, native dialog focus/escape and axe accessibility. Lighthouse performance scores are not yet measured. Lighthouse 90+ remains a target; SEO indexing is intentionally disabled.
-
-Responsive layouts use mobile-first grids, wrapping controls and constrained imagery. The roadmap sequence is illustrative, not a dated delivery commitment. Runtime application dependencies are Next.js/React and lucide-react; testing and formatting packages are dev-only.
+Lighthouse performance has yet to be measured. A score of 90 or higher is a target. The production build currently reports a deprecated `middleware.ts` convention and a localhost fallback warning for social-image metadata. Track the middleware migration during technical cleanup and verify deployed social metadata before launch.
 
 ## Flag identity and photography
 
