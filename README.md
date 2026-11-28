@@ -31,7 +31,7 @@ Preview indexing is disabled with noindex metadata and a crawl block in `robots.
 - [ ] Draft About/vision copy and roadmap: obtain stakeholder approval.
 - [ ] Sample itineraries: editorial examples, not bookable offers or confirmed routes.
 - [ ] Contact and newsletter forms validate locally and never send or retain submissions. Connect the submit handlers in `components/forms.tsx` to a server action/email service in Phase 2.
-- [ ] Social channels: disabled, labeled placeholder controls until real profiles are approved.
+- [ ] Social channels: the footer lists Instagram and Facebook as placeholders. Add links once the profile URLs are approved.
 - [ ] Privacy, Terms, Cookie copy: placeholders requiring legal review.
 - [ ] French and Kirundi: the navigation, forms, filters, destination summaries, experience cards, and sample itineraries are translated for the preview. Fuller destination descriptions and practical guidance are marked as English. Translate that content before launch.
 

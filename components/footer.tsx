@@ -23,24 +23,18 @@ export function Footer({ t }: { t: Dictionary }) {
             <p className="mt-5 max-w-xs text-sm leading-7 text-white/80">
               {t.footer.tagline}
             </p>
-            <div className="mt-5 flex items-center gap-3">
-              <button
-                disabled
-                aria-label="Instagram — placeholder, not available"
-                className="rounded-full border border-white/30 p-3"
-              >
-                <Camera size={18} />
-              </button>
-              <button
-                disabled
-                aria-label="Facebook — placeholder, not available"
-                className="rounded-full border border-white/30 p-3"
-              >
-                <UsersRound size={18} />
-              </button>
-              <span className="text-xs text-white/75">
-                {t.footer.socialComing}
-              </span>
+            <div className="mt-5 text-sm text-white/80">
+              <p>{t.footer.socialComing}</p>
+              <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+                <li className="flex items-center gap-2">
+                  <Camera size={16} aria-hidden="true" />
+                  Instagram
+                </li>
+                <li className="flex items-center gap-2">
+                  <UsersRound size={16} aria-hidden="true" />
+                  Facebook
+                </li>
+              </ul>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-6">
