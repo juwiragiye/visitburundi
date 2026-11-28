@@ -78,10 +78,26 @@ export const rn = {
     essential: "Ivy'ingenzi gusa",
     accept: "Emera amahitamwo",
   },
+  photoAlt: {
+    lake: "Ubwato mu kiyaga Tanganyika hafi ya Bujumbura",
+    forest: "Akagezi gaca mw’ishamba rya Kibira",
+    savanna: "Uruzi Ruvubu ruca hagati y’inkengera zirimwo ibiti",
+    ruvubuLandscape: "Imisozi y’ivyatsi n’ibiti mw’iparike ya Ruvubu",
+    hills: "Inyubakwa y’amabuye ku isôko rya Nili i Rutovu",
+    heritage: "Icibutso c’amabara y’ibendera hagati y’ibiti i Gitega",
+    falls: "Amazi asuma ku bitandara vyirabura i Karera",
+    kareraTiers: "Amazi asuma hagati y’ibitandara i Karera",
+    wetland: "Imvubu mu mazi hafi y’urubingo muri Rusizi",
+    drums: "Abatimbo b’Uburundi bambaye umutuku, umweru n’urwatsi",
+    canyon: "Imanga zitwikiriwe n’ivyatsi i Nyakazu",
+    nyakazuGorge: "Umubande w’urwatsi hagati y’imanga za Nyakazu",
+    rwihinda: "Ibiterwa bireremba ku nkengera y’ikiyaga Rwihinda",
+    countryside: "Imisozi irimwa mu gihugu c’Uburundi",
+    food: "Isahani y’isosi n’ibifungurwa bibiri biyiherekeza",
+  },
   home: {
     title1: "Menya Uburundi.",
     title2: "Kuva ku kiyaga gushika mu misozi.",
-    heroAlt: "Ikiyaga Tanganyika i Bujumbura",
     metaTitle: "Indongoramugendo mu Burundi",
     metaDescription:
       "Menya ikiyaga Tanganyika, imisozi n’imico y’Uburundi. Raba aho wotemberera n’ingene wotegura urugendo.",
@@ -288,7 +304,6 @@ export const rn = {
     intro:
       "Ivyiyumviro vy'urubuga rw'ubukerarugendo rukozwe n'ahantu, abantu n'ubwitonzi.",
     draftBadge: "Ivyiyumviro · Bitegereje kwemezwa",
-    heroAlt: "Inkomoko ya Nili i Rutovu, mu misozi yo mu bumanuko bw'Uburundi",
     connectTitle1: "Uburyo bwitondewe",
     connectTitle2: "bwo guhuza.",
     connectP1:

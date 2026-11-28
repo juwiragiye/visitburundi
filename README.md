@@ -14,7 +14,7 @@ Node.js 22.18+ (or Node.js 24 LTS), npm. Run `npm ci`, then `npm run dev` and op
 - `data/`: typed destinations, experiences, sample itineraries and practical guidance.
 - `lib/images.ts`: centralized image paths; replace assets in `public/images/`.
 - `lib/`: local persistence and preview URL helpers.
-- `public/`: original SVG illustration placeholders and brand assets.
+- `public/`: stakeholder-supplied photography and brand assets.
 
 ## Deploy to Vercel
 
@@ -26,7 +26,7 @@ Preview indexing is disabled with noindex metadata and a crawl block in `robots.
 
 ## Placeholder content to replace
 
-- [x] Remaining landscape illustrations: replaced with licensed, location-verified photography from Wikimedia Commons, recorded in `public/images/CREDITS.md`.
+- [x] Previous destination and landscape photos: replaced with the stakeholder-supplied image set in `public/images/`.
 - [x] Replaced the illustrative map with the five current provinces and a province-by-province guide to featured places.
 - [ ] Draft About/vision copy and roadmap: obtain stakeholder approval.
 - [ ] Sample itineraries: editorial examples, not bookable offers or confirmed routes.
@@ -36,6 +36,8 @@ Preview indexing is disabled with noindex metadata and a crawl block in `robots.
 - [ ] French and Kirundi: the navigation, forms, filters, destination summaries, experience cards, and sample itineraries are translated for the preview. Fuller destination descriptions and practical guidance are marked as English. Translate that content before launch.
 
 ## Facts to verify
+
+- [ ] Verify source, creator, usage rights, and depicted location for supplied photographs marked pending in `public/images/CREDITS.md` before public launch.
 
 - [ ] Have native speakers review the French and Kirundi preview copy, including place names, navigation labels and travel wording.
 
@@ -58,7 +60,7 @@ Sources checked during implementation (9 November 2026):
 - [Burundi foreign affairs — geography](https://www.mae.gov.bi/geographie/): Lake Rwihinda and geographic context.
 - [Government of Canada travel advice](https://travel.gc.ca/destinations/burundi): current advisories must be checked before travel. The preview is inspiration, not a safety assurance.
 
-Season filters are broad planning suggestions, not live conditions or guarantees. Trip dates are an optional planning cue, not an availability search. Day assignments are editable, and no driving times or route feasibility are implied. All ten destinations now use locally downloaded, licensed Burundi photographs; see `public/images/CREDITS.md`. Cookie choice is a local demo preference: no tracking or analytics runs. Trip data is stored only in this browser, with graceful storage failure handling.
+Season filters are broad planning suggestions, not live conditions or guarantees. Trip dates are an optional planning cue, not an availability search. Day assignments are editable, and no driving times or route feasibility are implied. All ten destinations use the stakeholder-supplied photography. The credit register records which sources still need verification. Cookie choice is a local demo preference: no tracking or analytics runs. Trip data is stored only in this browser, with graceful storage failure handling.
 
 ## Province map
 
@@ -91,4 +93,4 @@ Responsive layouts use mobile-first grids, wrapping controls and constrained ima
 
 ## Flag identity and photography
 
-The user-supplied flag is the logo mark, favicon and Apple touch icon (`app/icon.svg`, `app/apple-icon.tsx`). Green/red/white theme tokens echo it; darker shades keep text and controls readable. All ten destinations use locally stored, licensed photographs (WebP) sourced from Wikimedia Commons; see [photo credits and licenses](public/images/CREDITS.md). Each photograph is site-named at the source, and a visual confirmation of every image's location is recommended before public launch.
+The user-supplied flag is the logo mark, favicon and Apple touch icon (`app/icon.svg`, `app/apple-icon.tsx`). Green/red/white theme tokens echo it; darker shades keep text and controls readable. The 40 supplied photos are stored alongside the two flag assets in `public/images/`. The homepage and destination pages use selected images with responsive crops and localized descriptions. See the [photo credit register](public/images/CREDITS.md) for the verified Lake Tanganyika source and outstanding credits.

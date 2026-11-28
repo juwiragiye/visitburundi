@@ -77,10 +77,26 @@ export const en = {
     essential: "Essential only",
     accept: "Accept preference",
   },
+  photoAlt: {
+    lake: "A canoe on Lake Tanganyika off Bujumbura",
+    forest: "A stream running through dense forest in Kibira",
+    savanna: "The Ruvubu River winding between wooded banks",
+    ruvubuLandscape: "Grassy hills and a line of trees in Ruvubu National Park",
+    hills: "A stone pyramid at the Source of the Nile site in Rutovu",
+    heritage: "A flag-colored monument framed by trees in Gitega",
+    falls: "Water fanning over dark rocks at the Karera Falls",
+    kareraTiers: "A narrower cascade between steep rock tiers at Karera",
+    wetland: "Hippos in shallow water beside tall reeds in Rusizi",
+    drums: "Burundian drummers performing in red, white and green",
+    canyon: "Grassy cliffs above the Nyakazu Fault",
+    nyakazuGorge: "A green valley between steep rock walls at Nyakazu",
+    rwihinda: "Floating water plants along the wooded shore of Lake Rwihinda",
+    countryside: "Cultivated green hillsides in the Burundian countryside",
+    food: "A bowl of stew beside two portions of a staple dish",
+  },
   home: {
     title1: "Explore Burundi.",
     title2: "From lake to highlands.",
-    heroAlt: "Lake Tanganyika at Bujumbura",
     metaTitle: "Burundi travel guide",
     metaDescription:
       "Explore Lake Tanganyika, Burundi’s highlands and living traditions. Find destinations, sample itineraries and practical guidance for planning a visit.",
@@ -288,7 +304,6 @@ export const en = {
     intro:
       "A draft vision for a tourism platform shaped by place, people and care.",
     draftBadge: "Draft vision · Subject to stakeholder approval",
-    heroAlt: "The Source du Nil at Rutovu, in Burundi’s southern highlands",
     connectTitle1: "A more thoughtful",
     connectTitle2: "way to connect.",
     connectP1:

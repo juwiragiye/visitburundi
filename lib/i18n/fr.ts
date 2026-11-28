@@ -76,10 +76,29 @@ export const fr = {
     essential: "Essentiels uniquement",
     accept: "Accepter la préférence",
   },
+  photoAlt: {
+    lake: "Une pirogue sur le lac Tanganyika au large de Bujumbura",
+    forest: "Un ruisseau traverse la forêt dense de la Kibira",
+    savanna: "La Ruvubu serpente entre des rives boisées",
+    ruvubuLandscape:
+      "Des collines herbeuses et une rangée d’arbres dans le parc de la Ruvubu",
+    hills: "Une pyramide en pierre sur le site de la source du Nil à Rutovu",
+    heritage: "Un monument aux couleurs du drapeau entre des arbres à Gitega",
+    falls: "L’eau ruisselle sur les roches sombres aux chutes de Karera",
+    kareraTiers: "Une cascade étroite entre des parois rocheuses à Karera",
+    wetland:
+      "Des hippopotames dans l’eau peu profonde près des roseaux de la Rusizi",
+    drums: "Des tambourinaires burundais en rouge, blanc et vert",
+    canyon: "Des falaises herbeuses au-dessus de la faille de Nyakazu",
+    nyakazuGorge:
+      "Une vallée verdoyante entre de hautes parois rocheuses à Nyakazu",
+    rwihinda: "Des plantes flottantes près de la rive boisée du lac Rwihinda",
+    countryside: "Des collines cultivées dans la campagne burundaise",
+    food: "Un bol de ragoût accompagné de deux portions d’un plat de base",
+  },
   home: {
     title1: "Explorez le Burundi.",
     title2: "Du lac aux hautes terres.",
-    heroAlt: "Le lac Tanganyika à Bujumbura",
     metaTitle: "Guide de voyage au Burundi",
     metaDescription:
       "Découvrez le lac Tanganyika, les hautes terres et les traditions vivantes du Burundi. Explorez les destinations et les idées d’itinéraires.",
@@ -290,8 +309,6 @@ export const fr = {
     intro:
       "Une vision provisoire pour une plateforme touristique façonnée par les lieux, les personnes et l’attention.",
     draftBadge: "Vision provisoire · Sous réserve d’approbation",
-    heroAlt:
-      "La source du Nil à Rutovu, dans les hauts plateaux du sud du Burundi",
     connectTitle1: "Une façon plus réfléchie",
     connectTitle2: "de se connecter.",
     connectP1:

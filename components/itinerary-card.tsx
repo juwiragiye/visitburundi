@@ -15,7 +15,7 @@ export function ItineraryCard({ trip }: { trip: SampleItinerary }) {
       <div className="relative aspect-[16/9]">
         <Image
           src={images[trip.imageKey]}
-          alt=""
+          alt={t.photoAlt[trip.imageKey]}
           fill
           sizes="(max-width:767px) 100vw, 33vw"
           className="object-cover"

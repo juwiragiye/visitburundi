@@ -36,13 +36,13 @@ export default async function Page({
       />
       <Container>
         <Badge className="mb-8 bg-sand text-forest">{t.about.draftBadge}</Badge>
-        <div className="relative aspect-[21/9] overflow-hidden rounded-2xl">
+        <div className="relative aspect-[16/9] sm:aspect-[21/9] overflow-hidden rounded-2xl">
           <Image
-            src={images.hills}
-            alt={t.about.heroAlt}
+            src={images.countryside}
+            alt={t.photoAlt.countryside}
             fill
             priority
-            sizes="100vw"
+            sizes="(min-width: 1280px) 1184px, 100vw"
             className="object-cover"
           />
           <span className="absolute right-4 bottom-4 rounded bg-forest px-3 py-1 text-xs text-white">

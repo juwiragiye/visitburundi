@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { images } from "@/lib/images";
 import { experienceCopy, itineraryCopy } from "@/lib/i18n/preview-content";
 import type { Metadata } from "next";
 import Link from "@/components/localized-link";
@@ -70,6 +72,17 @@ export default async function Page({
             <p className="mt-5 max-w-2xl text-lg leading-8 text-earth">
               {experienceCopy(locale, e).description}
             </p>
+            {e.icon === "food" && (
+              <div className="relative mt-8 aspect-[4/3] max-w-2xl overflow-hidden rounded-2xl bg-sand sm:aspect-[16/9]">
+                <Image
+                  src={images.food}
+                  alt={t.photoAlt.food}
+                  fill
+                  sizes="(min-width: 768px) 672px, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            )}
             <div className="mt-9 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {destinations
                 .filter((d) => e.destinations.includes(d.slug))

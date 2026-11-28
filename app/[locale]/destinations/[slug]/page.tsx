@@ -9,6 +9,7 @@ import { AddToTrip } from "@/components/trip-context";
 import { DestinationCard } from "@/components/destination-card";
 import { defaultLocale, getDictionary, isLocale } from "@/lib/i18n";
 import { destinationCopy, destinationLabel } from "@/lib/i18n/preview-content";
+import { images } from "@/lib/images";
 import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -26,7 +27,7 @@ export async function generateMetadata({
   const { name, summary } = destinationCopy(locale, d);
   return pageMetadata(locale, `/destinations/${slug}`, name, summary, {
     url: d.image,
-    alt: name,
+    alt: getDictionary(locale).photoAlt[d.imageKey],
   });
 }
 export default async function Page({
@@ -85,10 +86,10 @@ export default async function Page({
         <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
           <Image
             src={d.image}
-            alt={name}
+            alt={t.photoAlt[d.imageKey]}
             fill
-            priority
-            sizes="(min-width:1280px) 1280px, 100vw"
+            preload
+            sizes="(min-width: 1280px) 1184px, 100vw"
             className="object-cover"
           />
         </div>
@@ -113,6 +114,17 @@ export default async function Page({
                 {p}
               </p>
             ))}
+            {d.additionalPhoto && (
+              <div className="relative mt-8 aspect-[16/10] overflow-hidden rounded-2xl bg-sand">
+                <Image
+                  src={images[d.additionalPhoto]}
+                  alt={t.photoAlt[d.additionalPhoto]}
+                  fill
+                  sizes="(min-width: 1024px) 55vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            )}
             <h2 className="mt-12 font-display text-4xl">
               {t.detail.thingsToDo}
             </h2>

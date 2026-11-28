@@ -12,6 +12,7 @@ export type Destination = {
   thingsToDo: string[];
   practicalNotes: string[];
   imageKey: ImageKey;
+  additionalPhoto?: ImageKey;
   image: string;
 };
 // Phase 2: replace this typed local collection with a reviewed CMS adapter.
@@ -105,6 +106,7 @@ const records: Omit<Destination, "image">[] = [
       "No admission prices, opening hours or transport times are confirmed in this preview.",
     ],
     imageKey: "savanna",
+    additionalPhoto: "ruvubuLandscape",
   },
   {
     slug: "source-du-nil",
@@ -195,6 +197,7 @@ const records: Omit<Destination, "image">[] = [
       "No admission prices, opening hours or transport times are confirmed in this preview.",
     ],
     imageKey: "falls",
+    additionalPhoto: "kareraTiers",
   },
   {
     slug: "rusizi-national-park",
@@ -285,6 +288,7 @@ const records: Omit<Destination, "image">[] = [
       "No admission prices, opening hours or transport times are confirmed in this preview.",
     ],
     imageKey: "canyon",
+    additionalPhoto: "nyakazuGorge",
   },
   {
     slug: "lake-rwihinda",

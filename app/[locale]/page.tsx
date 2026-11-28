@@ -73,8 +73,8 @@ export default async function Home({
           <figure className="min-w-0">
             <div className="relative aspect-[4/3] overflow-hidden rounded-t-[4rem] rounded-b-xl bg-sand sm:rounded-t-[7rem]">
               <Image
-                src={images.hero}
-                alt={t.home.heroAlt}
+                src={images.lake}
+                alt={t.photoAlt.lake}
                 fill
                 preload
                 sizes="(min-width: 1280px) 650px, (min-width: 1024px) 53vw, 92vw"
@@ -134,8 +134,8 @@ export default async function Home({
           <Reveal className="grid items-center gap-10 lg:grid-cols-2">
             <div className="relative aspect-[5/4] overflow-hidden rounded-t-[4rem] rounded-b-xl">
               <Image
-                src={images.hills}
-                alt="The Source du Nil at Rutovu, in Burundi’s southern highlands"
+                src={images.countryside}
+                alt={t.photoAlt.countryside}
                 fill
                 sizes="(max-width:1023px) 100vw, 50vw"
                 className="object-cover"
