@@ -109,7 +109,7 @@ describe("discovery", () => {
       "category=Adventure",
     );
     await user.click(screen.getByRole("button", { name: "Reset filters" }));
-    expect(navigation.replace).toHaveBeenLastCalledWith("/destinations", {
+    expect(navigation.replace).toHaveBeenLastCalledWith("/en/destinations", {
       scroll: false,
     });
   });
@@ -126,7 +126,7 @@ describe("discovery", () => {
     );
     await user.click(screen.getByRole("button", { name: "Explore" }));
     expect(navigation.push).toHaveBeenCalledWith(
-      "/destinations?q=Gitega&date=2027-06-10&interest=culture",
+      "/en/destinations?q=Gitega&date=2027-06-10&interest=culture",
     );
   });
 });

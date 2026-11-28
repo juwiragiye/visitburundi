@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useEffect, type ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import type { Dictionary } from "@/lib/i18n/en";
 import { en } from "@/lib/i18n/en";
 import { defaultLocale, type Locale } from "@/lib/i18n/locales";
@@ -17,9 +17,6 @@ export function I18nProvider({
   dictionary: Dictionary;
   children: ReactNode;
 }) {
-  useEffect(() => {
-    document.documentElement.lang = locale;
-  }, [locale]);
   return (
     <I18nContext.Provider value={{ locale, t: dictionary }}>
       {children}

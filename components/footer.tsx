@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/localized-link";
 import { Camera, UsersRound } from "lucide-react";
 import { Wordmark } from "./brand";
 import { Container } from "./ui";
@@ -17,7 +17,7 @@ export function Footer({ t }: { t: Dictionary }) {
       <Container>
         <div className="grid gap-12 border-b border-white/20 pb-14 lg:grid-cols-[1.2fr_1fr_1.4fr]">
           <div>
-            <Link href="/" aria-label="VisitBurundi home">
+            <Link href="/" aria-label={t.header.homeLink}>
               <Wordmark />
             </Link>
             <p className="mt-5 max-w-xs text-sm leading-7 text-white/80">

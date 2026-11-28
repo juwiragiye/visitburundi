@@ -10,11 +10,17 @@ import {
 } from "@/components/ui";
 import { images } from "@/lib/images";
 import { getDictionary } from "@/lib/i18n";
-export const metadata: Metadata = {
-  title: "About & vision",
-  description:
-    "A draft vision for VisitBurundi, a thoughtful national tourism discovery platform.",
-};
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = getDictionary(locale);
+  return pageMetadata(locale, "/about", t.about.title, t.about.intro);
+}
 export default async function Page({
   params,
 }: {

@@ -3,11 +3,17 @@ import { Suspense } from "react";
 import { Container, PageIntro, Skeleton } from "@/components/ui";
 import { Planner } from "@/components/planner";
 import { getDictionary } from "@/lib/i18n";
-export const metadata: Metadata = {
-  title: "Trip planner",
-  description:
-    "Create a personal draft itinerary through Burundi. Add places, choose days and save your outline in this browser.",
-};
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = getDictionary(locale);
+  return pageMetadata(locale, "/plan", t.plan.title, t.plan.intro);
+}
 export default async function Page({
   params,
 }: {

@@ -22,7 +22,7 @@ Node.js 22.18+ (or Node.js 24 LTS), npm. Run `npm ci`, then `npm run dev` and op
 2. Next.js is auto-detected. Leave the root directory at the repository root and keep default npm/build settings.
 3. Deploy. No manual environment configuration is required. Vercel preview URLs are used for metadata when available. Local metadata falls back to localhost.
 
-Preview indexing is disabled with robots metadata and `robots.ts`. At launch remove both noindex rules, allow crawling, and set the canonical public origin in `lib/site.ts`. Until then, the SEO Lighthouse score may reflect the intentional noindex policy.
+Preview indexing is disabled with noindex metadata and a crawl block in `robots.ts`. At launch, set the approved public origin in `lib/site.ts`, review the localized pages and their canonical and hreflang tags, remove the preview crawl block and noindex metadata, and advertise the sitemap in robots.txt. Until then, the SEO Lighthouse score may reflect the intentional noindex policy.
 
 ## Placeholder content to replace
 
@@ -33,9 +33,11 @@ Preview indexing is disabled with robots metadata and `robots.ts`. At launch rem
 - [ ] Contact and newsletter forms validate locally and never send or retain submissions. Connect the submit handlers in `components/forms.tsx` to a server action/email service in Phase 2.
 - [ ] Social channels: disabled, labeled placeholder controls until real profiles are approved.
 - [ ] Privacy, Terms, Cookie copy: placeholders requiring legal review.
-- [ ] French and Kirundi: display-only language choices; English copy is grouped for later extraction.
+- [ ] French and Kirundi: the navigation, forms, filters, destination summaries, experience cards, and sample itineraries are translated for the preview. Fuller destination descriptions and practical guidance are marked as English. Translate that content before launch.
 
 ## Facts to verify
+
+- [ ] Have native speakers review the French and Kirundi preview copy, including place names, navigation labels and travel wording.
 
 - [ ] Access, permits, opening arrangements, guiding requirements, and seasonal suitability for every destination.
 - [ ] All travel advisories and regional restrictions before using a sample itinerary, especially parks and border areas.

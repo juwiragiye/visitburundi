@@ -1,16 +1,24 @@
 "use client";
+import {
+  destinationCopy,
+  destinationLabel,
+  experienceCopy,
+} from "@/lib/i18n/preview-content";
 import { useState, useOptimistic, useTransition } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/localized-link";
 import { Search, ArrowRight, SlidersHorizontal, MapPin } from "lucide-react";
 import { destinations } from "@/data/destinations";
 import { experiences } from "@/data/experiences";
-import { useTranslations } from "@/components/i18n";
+import { useLocale, useTranslations } from "@/components/i18n";
+import { localizedPath } from "@/lib/i18n/locales";
 import { Button, Input, Select } from "./ui";
 import { DestinationCard } from "./destination-card";
 // Phase 2: booking availability must come from a verified provider, never these date cues.
 export function IntentSearch() {
   const router = useRouter();
+  const locale = useLocale();
+  const destinationsPath = localizedPath(locale, "/destinations");
   const t = useTranslations();
   return (
     <form
@@ -22,9 +30,11 @@ export function IntentSearch() {
           const value = String(data.get(key) ?? "").trim();
           if (value) params.set(key, value);
         }
-        router.push(`/destinations?${params}`);
+        router.push(
+          params.size ? `${destinationsPath}?${params}` : destinationsPath,
+        );
       }}
-      className="relative rounded-2xl bg-ivory p-4 text-ink shadow-lift sm:p-5"
+      className="relative rounded-xl border border-forest/15 bg-ivory p-4 text-ink sm:p-5"
     >
       <div className="grid gap-3 md:grid-cols-[1.25fr_1fr_1fr_auto]">
         <div>
@@ -43,7 +53,7 @@ export function IntentSearch() {
           />
           <datalist id="destination-options">
             {destinations.map((d) => (
-              <option value={d.name} key={d.slug} />
+              <option value={destinationCopy(locale, d).name} key={d.slug} />
             ))}
           </datalist>
         </div>
@@ -91,6 +101,8 @@ export function IntentSearch() {
 export function DestinationExplorer() {
   const params = useSearchParams();
   const router = useRouter();
+  const locale = useLocale();
+  const destinationsPath = localizedPath(locale, "/destinations");
   const t = useTranslations();
   const query = params.get("q") ?? "";
   const [searchQuery, setSearchQuery] = useOptimistic(query);
@@ -105,19 +117,24 @@ export function DestinationExplorer() {
     const next = new URLSearchParams(params);
     if (value) next.set(key, value);
     else next.delete(key);
-    router.replace(`/destinations?${next}`, { scroll: false });
+    router.replace(
+      next.size ? `${destinationsPath}?${next}` : destinationsPath,
+      { scroll: false },
+    );
   }
-  const results = destinations.filter(
-    (d) =>
+  const results = destinations.filter((d) => {
+    const translated = destinationCopy(locale, d);
+    return (
       (!searchQuery ||
-        `${d.name} ${d.summary}`
+        `${d.name} ${d.summary} ${translated.name} ${translated.summary}`
           .toLowerCase()
           .includes(searchQuery.toLowerCase())) &&
       (!category || d.category === category) &&
       (!region || d.region === region) &&
       (!season || d.bestSeason === season) &&
-      (!related || related.includes(d.slug)),
-  );
+      (!related || related.includes(d.slug))
+    );
+  });
   return (
     <>
       <div className="rounded-2xl border border-sand bg-white p-5">
@@ -184,7 +201,9 @@ export function DestinationExplorer() {
               >
                 <option value="">{f.allLabel}</option>
                 {f.options.map((o) => (
-                  <option key={o}>{o}</option>
+                  <option key={o} value={o}>
+                    {destinationLabel(locale, o)}
+                  </option>
                 ))}
               </Select>
             </div>
@@ -201,7 +220,7 @@ export function DestinationExplorer() {
               <option value="">{t.destinations.allInterests}</option>
               {experiences.map((e) => (
                 <option value={e.slug} key={e.slug}>
-                  {e.name}
+                  {experienceCopy(locale, e).name}
                 </option>
               ))}
             </Select>
@@ -229,7 +248,7 @@ export function DestinationExplorer() {
       {results.length ? (
         <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {results.map((d) => (
-            <DestinationCard key={d.slug} destination={d} />
+            <DestinationCard key={d.slug} destination={d} locale={locale} />
           ))}
         </div>
       ) : (
@@ -238,7 +257,7 @@ export function DestinationExplorer() {
           <p className="mt-4 text-earth">{t.destinations.emptyBody}</p>
           <Button
             className="mt-6"
-            onClick={() => router.replace("/destinations", { scroll: false })}
+            onClick={() => router.replace(destinationsPath, { scroll: false })}
           >
             {t.destinations.resetFilters}
           </Button>
@@ -249,8 +268,10 @@ export function DestinationExplorer() {
 }
 // Phase 2: replace this schematic with a real mapping/geocoding adapter.
 export function BurundiMap() {
+  const locale = useLocale();
   const [selected, setSelected] = useState(destinations[0]);
   const t = useTranslations();
+  const selectedCopy = destinationCopy(locale, selected);
   return (
     <div className="grid items-center gap-10 lg:grid-cols-2">
       <div className="relative rounded-3xl bg-[#e9e7d8] p-6">
@@ -271,9 +292,9 @@ export function BurundiMap() {
           />
           {destinations.map((d) => (
             <a
-              href={`/destinations/${d.slug}`}
+              href={localizedPath(locale, `/destinations/${d.slug}`)}
               key={d.slug}
-              aria-label={`${t.map.explorePrefix} ${d.name}`}
+              aria-label={`${t.map.explorePrefix} ${destinationCopy(locale, d).name}`}
               onFocus={() => setSelected(d)}
               onMouseEnter={() => setSelected(d)}
             >
@@ -291,7 +312,7 @@ export function BurundiMap() {
                 stroke="#faf7f0"
                 strokeWidth=".8"
               />
-              <title>{d.name}</title>
+              <title>{destinationCopy(locale, d).name}</title>
             </a>
           ))}
         </svg>
@@ -301,8 +322,8 @@ export function BurundiMap() {
         <p className="text-xs font-semibold tracking-widest text-warm-red uppercase">
           {t.map.chooseDeparture}
         </p>
-        <h3 className="mt-4 font-display text-4xl">{selected.name}</h3>
-        <p className="mt-4 text-earth">{selected.summary}</p>
+        <h3 className="mt-4 font-display text-4xl">{selectedCopy.name}</h3>
+        <p className="mt-4 text-earth">{selectedCopy.summary}</p>
         <Link
           href={`/destinations/${selected.slug}`}
           className="mt-6 inline-flex min-h-11 items-center gap-3 font-semibold"
@@ -317,7 +338,7 @@ export function BurundiMap() {
               aria-pressed={selected.slug === d.slug}
               className={`rounded-lg px-3 py-3 text-left text-xs ${selected.slug === d.slug ? "bg-forest text-white" : "bg-white text-forest hover:bg-sage"}`}
             >
-              {d.name}
+              {destinationCopy(locale, d).name}
             </button>
           ))}
         </div>

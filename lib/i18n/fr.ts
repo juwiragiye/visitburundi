@@ -2,6 +2,8 @@ import type { Dictionary } from "./en";
 
 export const fr = {
   common: {
+    englishPreview:
+      "Les informations détaillées sont en anglais dans cet aperçu.",
     verifyNote: "Vérifiez auprès des sources officielles avant de voyager",
     skipToContent: "Aller au contenu",
     loading: "Chargement de VisitBurundi",
@@ -29,6 +31,8 @@ export const fr = {
     heritage: "Patrimoine",
   },
   header: {
+    homeLink: "Accueil VisitBurundi",
+    mainNavigation: "Navigation principale",
     previewEdition: "ÉDITION APERÇU",
     previewTagline: "Un premier regard sur les voyages au Burundi",
     planYourTrip: "Planifier votre voyage",
@@ -73,15 +77,16 @@ export const fr = {
     accept: "Accepter la préférence",
   },
   home: {
-    badge: "Afrique de l’Est, à un autre rythme",
-    title1: "Un autre rythme.",
-    title2: "Un voyage plus profond.",
+    title1: "Explorez le Burundi.",
+    title2: "Du lac aux hautes terres.",
+    heroAlt: "Le lac Tanganyika à Bujumbura",
+    metaTitle: "Guide de voyage au Burundi",
+    metaDescription:
+      "Découvrez le lac Tanganyika, les hautes terres et les traditions vivantes du Burundi. Explorez les destinations et les idées d’itinéraires.",
     intro:
       "Suivez le lac jusqu’aux collines. Retrouvez des histoires au son d’un tambour. Faites de la place pour le Burundi.",
     findYourBurundi: "Trouvez votre Burundi",
     heroCredit: "Lac Tanganyika, Bujumbura · Photo : Edouard mhg",
-    heroAside1: "Entre l’eau et les hauts plateaux.",
-    heroAside2: "Un pays à découvrir",
     quickFacts: [
       { label: "Monnaie", value: "Franc burundais", note: "BIF" },
       {

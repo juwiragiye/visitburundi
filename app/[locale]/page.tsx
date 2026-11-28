@@ -1,5 +1,7 @@
+import { experienceCopy } from "@/lib/i18n/preview-content";
+import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/localized-link";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -21,7 +23,19 @@ import { destinations } from "@/data/destinations";
 import { experiences } from "@/data/experiences";
 import { sampleItineraries } from "@/data/sampleItineraries";
 import { images } from "@/lib/images";
-import { getDictionary } from "@/lib/i18n";
+import { defaultLocale, getDictionary, isLocale } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const { home } = getDictionary(locale);
+  return pageMetadata(locale, "", home.metaTitle, home.metaDescription);
+}
+
 const icons = {
   culture: Drum,
   nature: TreePine,
@@ -35,52 +49,46 @@ export default async function Home({
 }: {
   params: Promise<{ locale: string }>;
 }) {
-  const t = getDictionary((await params).locale);
+  const { locale: requestedLocale } = await params;
+  const locale = isLocale(requestedLocale) ? requestedLocale : defaultLocale;
+  const t = getDictionary(locale);
   return (
     <>
-      <section className="relative isolate min-h-[650px] bg-forest pb-28 text-ivory sm:min-h-[690px] lg:pb-36">
-        <Image
-          src={images.hero}
-          alt="Lake Tanganyika at Bujumbura, photographed by Edouard mhg"
-          fill
-          priority
-          sizes="100vw"
-          className="-z-20 object-cover object-center"
-        />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-forest/95 via-forest/70 to-forest/15" />
-        <Container className="relative pt-16 sm:pt-24">
-          <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-white/30 px-4 py-2 text-[10px] font-medium tracking-[.17em] uppercase">
-            <span className="size-1.5 rounded-full bg-flag-green" />{" "}
-            {t.home.badge}
+      <section className="border-b border-sand bg-canvas">
+        <Container className="grid items-center gap-8 pt-10 pb-8 md:pt-14 lg:grid-cols-[.85fr_1.15fr] lg:gap-x-16">
+          <div className="min-w-0 lg:pb-8">
+            <h1 className="font-display text-[clamp(3rem,6vw,6.25rem)] leading-[.92] font-semibold tracking-tight text-forest">
+              {t.home.title1}{" "}
+              <em className="block font-medium text-lake">{t.home.title2}</em>
+            </h1>
+            <p className="mt-6 max-w-md text-base leading-7 text-earth sm:text-lg">
+              {t.home.intro}
+            </p>
+            <ButtonLink href="/destinations" className="mt-7">
+              {t.home.findYourBurundi}{" "}
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </ButtonLink>
           </div>
-          <h1 className="max-w-3xl font-display text-display font-medium">
-            {t.home.title1}
-            <br />
-            <span className="italic text-white">{t.home.title2}</span>
-          </h1>
-          <p className="mt-7 max-w-lg text-base leading-8 text-white/90 sm:text-lg">
-            {t.home.intro}
-          </p>
-          <Link
-            href="/destinations"
-            className="mt-8 inline-flex min-h-12 items-center gap-5 border-b border-white/50 pb-2 text-sm font-medium"
-          >
-            {t.home.findYourBurundi} <ArrowUpRight size={20} />
-          </Link>
-          <p className="mt-12 text-[10px] tracking-[.1em] text-white/75 uppercase">
-            {t.home.heroCredit}
-          </p>
+          <figure className="min-w-0">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-t-[4rem] rounded-b-xl bg-sand sm:rounded-t-[7rem]">
+              <Image
+                src={images.hero}
+                alt={t.home.heroAlt}
+                fill
+                preload
+                sizes="(min-width: 1280px) 650px, (min-width: 1024px) 53vw, 92vw"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="mt-3 border-l-2 border-warm-red pl-3 text-xs text-earth">
+              {t.home.heroCredit}
+            </figcaption>
+          </figure>
+          <div className="lg:col-span-2">
+            <IntentSearch />
+          </div>
         </Container>
-        <div className="absolute right-10 bottom-20 hidden text-right lg:block">
-          <p className="font-display text-3xl italic">{t.home.heroAside1}</p>
-          <p className="mt-3 text-[10px] tracking-widest text-white/75 uppercase">
-            {t.home.heroAside2}
-          </p>
-        </div>
       </section>
-      <Container className="relative z-10 -mt-16">
-        <IntentSearch />
-      </Container>
       <Container>
         <div className="grid grid-cols-2 gap-x-6 gap-y-7 border-b border-sand py-9 lg:grid-cols-4">
           {t.home.quickFacts.map((f) => (
@@ -114,7 +122,7 @@ export default async function Home({
             </div>
             <div className="grid gap-9 md:grid-cols-3">
               {[destinations[0], destinations[1], destinations[7]].map((d) => (
-                <DestinationCard key={d.slug} destination={d} />
+                <DestinationCard key={d.slug} destination={d} locale={locale} />
               ))}
             </div>
           </Reveal>
@@ -123,7 +131,7 @@ export default async function Home({
       <Section className="bg-sage/50">
         <Container>
           <Reveal className="grid items-center gap-10 lg:grid-cols-2">
-            <div className="relative aspect-[5/4] overflow-hidden rounded-t-[45%] rounded-b-2xl">
+            <div className="relative aspect-[5/4] overflow-hidden rounded-t-[4rem] rounded-b-xl">
               <Image
                 src={images.hills}
                 alt="The Source du Nil at Rutovu, in Burundi’s southern highlands"
@@ -131,9 +139,6 @@ export default async function Home({
                 sizes="(max-width:1023px) 100vw, 50vw"
                 className="object-cover"
               />
-              <span className="absolute right-5 bottom-5 rounded bg-forest/90 px-3 py-1 text-[10px] text-white">
-                {t.common.photoBadge}
-              </span>
             </div>
             <div className="lg:pl-8">
               <Eyebrow>{t.home.whyEyebrow}</Eyebrow>
@@ -165,7 +170,7 @@ export default async function Home({
             {t.home.curiosityTitle}
           </h2>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {experiences.map((e, i) => {
+            {experiences.map((e) => {
               const Icon = icons[e.icon];
               return (
                 <Link
@@ -179,11 +184,12 @@ export default async function Home({
                       strokeWidth={1.3}
                       className="text-warm-red"
                     />
-                    <span className="text-xs text-earth">0{i + 1}</span>
                   </div>
-                  <h3 className="mt-7 font-display text-3xl">{e.name}</h3>
+                  <h3 className="mt-7 font-display text-3xl">
+                    {experienceCopy(locale, e).name}
+                  </h3>
                   <p className="mt-3 text-sm leading-7 text-earth">
-                    {e.description}
+                    {experienceCopy(locale, e).description}
                   </p>
                   <ArrowUpRight
                     size={18}

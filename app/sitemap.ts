@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { destinations } from "@/data/destinations";
 import { siteUrl } from "@/lib/site";
-import { locales } from "@/lib/i18n";
+import { locales } from "@/lib/i18n/locales";
+import { languageAlternates } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
@@ -19,7 +20,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   return locales.flatMap((locale) =>
     paths.map((path) => ({
-      url: path ? `${siteUrl}/${locale}${path}` : `${siteUrl}/${locale}`,
+      url: `${siteUrl}/${locale}${path}`,
+      alternates: {
+        languages: Object.fromEntries(
+          Object.entries(languageAlternates(path)).map(([language, url]) => [
+            language,
+            `${siteUrl}${url}`,
+          ]),
+        ),
+      },
     })),
   );
 }

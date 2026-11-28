@@ -1,6 +1,5 @@
 import { ImageResponse } from "next/og";
-export const alt =
-  "VisitBurundi — A different rhythm. A deeper journey. Stakeholder preview.";
+export const alt = "VisitBurundi — Explore Burundi from lake to highlands.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export default function OpenGraph() {
@@ -12,8 +11,8 @@ export default function OpenGraph() {
         justifyContent: "space-between",
         width: "100%",
         height: "100%",
-        background: "#173e32",
-        color: "#faf7f0",
+        background: "#f4f0e6",
+        color: "#123d25",
         padding: 70,
       }}
     >
@@ -28,9 +27,9 @@ export default function OpenGraph() {
           maxWidth: 1000,
         }}
       >
-        A different rhythm. A deeper journey.
+        Explore Burundi from lake to highlands.
       </div>
-      <div style={{ display: "flex", fontSize: 24, color: "#dce5d8" }}>
+      <div style={{ display: "flex", fontSize: 24, color: "#256779" }}>
         Lake shores. Living traditions. Highland horizons.
       </div>
     </div>,

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/localized-link";
 import type { ComponentProps, ReactNode } from "react";
 
 export const buttonStyles =
@@ -90,13 +90,16 @@ export function Select({ className = "", ...props }: ComponentProps<"select">) {
 export function Accordion({
   items,
 }: {
-  items: { title: string; content: ReactNode }[];
+  items: { title: string; titleLang?: string; content: ReactNode }[];
 }) {
   return (
     <div className="divide-y divide-sand border-y border-sand">
       {items.map((item) => (
         <details key={item.title} className="group py-1">
-          <summary className="cursor-pointer py-5 pr-3 text-xl font-medium marker:text-warm-red">
+          <summary
+            lang={item.titleLang}
+            className="cursor-pointer py-5 pr-3 text-xl font-medium marker:text-warm-red"
+          >
             {item.title}
           </summary>
           <div className="max-w-3xl pb-6 leading-relaxed text-earth">

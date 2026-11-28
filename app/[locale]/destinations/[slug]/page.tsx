@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/localized-link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Check, MapPin } from "lucide-react";
 import { destinations, findDestination } from "@/data/destinations";
 import { Badge, Container, Section, Eyebrow } from "@/components/ui";
 import { AddToTrip } from "@/components/trip-context";
 import { DestinationCard } from "@/components/destination-card";
-import { getDictionary } from "@/lib/i18n";
+import { defaultLocale, getDictionary, isLocale } from "@/lib/i18n";
+import { destinationCopy, destinationLabel } from "@/lib/i18n/preview-content";
+import { pageMetadata } from "@/lib/seo";
+
 export function generateStaticParams() {
   return destinations.map((d) => ({ slug: d.slug }));
 }
@@ -17,35 +20,26 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
-  const d = findDestination((await params).slug);
-  return d
-    ? {
-        title: d.name,
-        description: d.summary,
-        openGraph: {
-          title: `${d.name} | VisitBurundi`,
-          description: d.summary,
-          images: [
-            {
-              url: "/opengraph-image",
-              width: 1200,
-              height: 630,
-              alt: `VisitBurundi — ${d.name}`,
-            },
-          ],
-        },
-      }
-    : { title: "Destination not found" };
+  const { locale, slug } = await params;
+  const d = findDestination(slug);
+  if (!d || !isLocale(locale)) return {};
+  const { name, summary } = destinationCopy(locale, d);
+  return pageMetadata(locale, `/destinations/${slug}`, name, summary, {
+    url: d.image,
+    alt: name,
+  });
 }
 export default async function Page({
   params,
 }: {
   params: Promise<{ locale: string; slug: string }>;
 }) {
-  const { locale, slug } = await params;
+  const { locale: requestedLocale, slug } = await params;
+  const locale = isLocale(requestedLocale) ? requestedLocale : defaultLocale;
   const t = getDictionary(locale);
   const d = findDestination(slug);
   if (!d) notFound();
+  const { name, summary } = destinationCopy(locale, d);
   const related = destinations.filter(
     (item) =>
       item.slug !== d.slug &&
@@ -69,13 +63,13 @@ export default async function Page({
         </Link>
         <div className="flex flex-wrap items-end justify-between gap-6 py-8">
           <div>
-            <Badge>{d.category}</Badge>
+            <Badge>{destinationLabel(locale, d.category)}</Badge>
             <h1 className="mt-5 max-w-4xl font-display text-5xl leading-tight sm:text-7xl">
-              {d.name}
+              {name}
             </h1>
             <p className="mt-4 flex items-center gap-2 text-sm text-earth">
               <MapPin size={16} />
-              {d.region}
+              {destinationLabel(locale, d.region)}
             </p>
           </div>
           <div className="flex flex-col gap-3">
@@ -91,7 +85,7 @@ export default async function Page({
         <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
           <Image
             src={d.image}
-            alt={d.name}
+            alt={name}
             fill
             priority
             sizes="(min-width:1280px) 1280px, 100vw"
@@ -104,16 +98,25 @@ export default async function Page({
         <Container className="grid items-start gap-12 lg:grid-cols-[1.5fr_1fr]">
           <div>
             <Eyebrow>{t.detail.getToKnow}</Eyebrow>
-            <h2 className="font-display text-4xl sm:text-5xl">{d.summary}</h2>
+            <h2 className="font-display text-4xl sm:text-5xl">{summary}</h2>
+            {locale !== "en" && (
+              <p className="mt-3 text-sm text-earth">
+                {t.common.englishPreview}
+              </p>
+            )}
             {d.description.map((p) => (
-              <p className="mt-6 text-lg leading-8 text-earth" key={p}>
+              <p
+                lang="en"
+                className="mt-6 text-lg leading-8 text-earth"
+                key={p}
+              >
                 {p}
               </p>
             ))}
             <h2 className="mt-12 font-display text-4xl">
               {t.detail.thingsToDo}
             </h2>
-            <ul className="mt-6 space-y-4">
+            <ul lang="en" className="mt-6 space-y-4">
               {d.thingsToDo.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-earth">
                   <Check size={18} className="mt-1 shrink-0 text-forest" />
@@ -124,7 +127,10 @@ export default async function Page({
             <h2 className="mt-12 font-display text-4xl">
               {t.detail.beforeYouGo}
             </h2>
-            <ul className="mt-6 list-disc space-y-4 pl-5 leading-7 text-earth">
+            <ul
+              lang="en"
+              className="mt-6 list-disc space-y-4 pl-5 leading-7 text-earth"
+            >
               {d.practicalNotes.map((n) => (
                 <li key={n}>{n}</li>
               ))}
@@ -141,7 +147,7 @@ export default async function Page({
             <h3 className="mt-7 text-xs font-semibold tracking-widest uppercase">
               {t.detail.highlights}
             </h3>
-            <ul className="mt-4 space-y-3 text-sm text-earth">
+            <ul lang="en" className="mt-4 space-y-3 text-sm text-earth">
               {d.highlights.map((h) => (
                 <li key={h}>{h}</li>
               ))}
@@ -150,8 +156,12 @@ export default async function Page({
             <h3 className="text-xs font-semibold tracking-widest uppercase">
               {t.detail.bestTime}
             </h3>
-            <p className="mt-3 font-medium">{d.bestSeason}</p>
-            <p className="mt-3 text-sm leading-7 text-earth">{d.seasonNote}</p>
+            <p className="mt-3 font-medium">
+              {destinationLabel(locale, d.bestSeason)}
+            </p>
+            <p lang="en" className="mt-3 text-sm leading-7 text-earth">
+              {d.seasonNote}
+            </p>
             <p className="mt-6 text-xs text-earth">{t.detail.planningNote}</p>
           </aside>
         </Container>
@@ -164,7 +174,11 @@ export default async function Page({
           </h2>
           <div className="grid gap-8 md:grid-cols-3">
             {suggestions.map((item) => (
-              <DestinationCard key={item.slug} destination={item} />
+              <DestinationCard
+                key={item.slug}
+                destination={item}
+                locale={locale}
+              />
             ))}
           </div>
         </Container>

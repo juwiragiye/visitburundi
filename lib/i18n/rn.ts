@@ -5,6 +5,8 @@ import type { Dictionary } from "./en";
 // verified/corrected before public launch. See README "Facts to verify".
 export const rn = {
   common: {
+    englishPreview:
+      "Muri iri gerageza, insiguro z’ido n’ido ziri mu congereza.",
     verifyNote: "Nubwire ku bitangazamakuru vyemewe imbere yo kugenda",
     skipToContent: "Simbukira ku biri imbere",
     loading: "VisitBurundi irariko irakinguka",
@@ -32,6 +34,8 @@ export const rn = {
     heritage: "Umurage",
   },
   header: {
+    homeLink: "Intango ya VisitBurundi",
+    mainNavigation: "Urutonde nyamukuru",
     previewEdition: "IVYEREKANWA",
     previewTagline: "Ukubona kwambere kw'ingendo mu Burundi",
     planYourTrip: "Tegura urugendo rwawe",
@@ -75,15 +79,16 @@ export const rn = {
     accept: "Emera amahitamwo",
   },
   home: {
-    badge: "Afurika y'Uburasirazuba, ku yindi ntera",
-    title1: "Urundi ruvange.",
-    title2: "Urugendo rwimbitse.",
+    title1: "Menya Uburundi.",
+    title2: "Kuva ku kiyaga gushika mu misozi.",
+    heroAlt: "Ikiyaga Tanganyika i Bujumbura",
+    metaTitle: "Indongoramugendo mu Burundi",
+    metaDescription:
+      "Menya ikiyaga Tanganyika, imisozi n’imico y’Uburundi. Raba aho wotemberera n’ingene wotegura urugendo.",
     intro:
       "Kurikira ikiyaga uja mu misozi. Sanga inkuru mu kuvuza ingoma. Ha Uburundi ikibanza.",
     findYourBurundi: "Sanga Uburundi bwawe",
     heroCredit: "Ikiyaga Tanganyika, Bujumbura · Amafoto: Edouard mhg",
-    heroAside1: "Hagati y'amazi n'imisozi.",
-    heroAside2: "Igihugu co kumenya",
     quickFacts: [
       { label: "Ifaranga", value: "Ifaranga ry'Uburundi", note: "BIF" },
       {

@@ -1,7 +1,22 @@
 import type { Metadata } from "next";
 import { Container, PageIntro } from "@/components/ui";
 import { getDictionary } from "@/lib/i18n";
-export const metadata: Metadata = { title: "Privacy — Preview notice" };
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = getDictionary(locale);
+  return pageMetadata(
+    locale,
+    "/privacy",
+    t.legal.privacyTitle,
+    t.legal.privacyWarning,
+  );
+}
 export default async function Page({
   params,
 }: {

@@ -1,22 +1,36 @@
+import { experienceCopy, itineraryCopy } from "@/lib/i18n/preview-content";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/localized-link";
 import { Container, PageIntro, Section, Eyebrow } from "@/components/ui";
 import { experiences } from "@/data/experiences";
 import { destinations } from "@/data/destinations";
 import { sampleItineraries } from "@/data/sampleItineraries";
 import { DestinationCard } from "@/components/destination-card";
-import { getDictionary } from "@/lib/i18n";
-export const metadata: Metadata = {
-  title: "Experiences",
-  description:
-    "Find culture, nature, lakes, adventure, food and heritage experiences in Burundi.",
-};
+import { defaultLocale, getDictionary, isLocale } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = getDictionary(locale);
+  return pageMetadata(
+    locale,
+    "/experiences",
+    t.experiences.title,
+    t.experiences.intro,
+  );
+}
 export default async function Page({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }) {
-  const t = getDictionary((await params).locale);
+  const { locale: requestedLocale } = await params;
+  const locale = isLocale(requestedLocale) ? requestedLocale : defaultLocale;
+  const t = getDictionary(locale);
   return (
     <>
       <PageIntro
@@ -50,15 +64,21 @@ export default async function Page({
             <Eyebrow>
               {t.experiences.experienceLabel} 0{i + 1}
             </Eyebrow>
-            <h2 className="font-display text-5xl">{e.name}</h2>
+            <h2 className="font-display text-5xl">
+              {experienceCopy(locale, e).name}
+            </h2>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-earth">
-              {e.description}
+              {experienceCopy(locale, e).description}
             </p>
             <div className="mt-9 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {destinations
                 .filter((d) => e.destinations.includes(d.slug))
                 .map((d) => (
-                  <DestinationCard key={d.slug} destination={d} />
+                  <DestinationCard
+                    key={d.slug}
+                    destination={d}
+                    locale={locale}
+                  />
                 ))}
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-sand pt-6">
@@ -75,7 +95,7 @@ export default async function Page({
                     href={`/plan?sample=${s.id}`}
                     className="min-h-11 py-3 text-sm text-forest underline underline-offset-4"
                   >
-                    {s.title}
+                    {itineraryCopy(locale, s).title}
                   </Link>
                 ))}
               {!sampleItineraries.some((s) =>

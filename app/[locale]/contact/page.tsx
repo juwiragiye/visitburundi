@@ -2,11 +2,17 @@ import type { Metadata } from "next";
 import { Container, PageIntro } from "@/components/ui";
 import { ContactForm } from "@/components/forms";
 import { getDictionary } from "@/lib/i18n";
-export const metadata: Metadata = {
-  title: "Contact & partner interest",
-  description:
-    "Preview the future VisitBurundi partner interest form. No submission is sent.",
-};
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = getDictionary(locale);
+  return pageMetadata(locale, "/contact", t.contact.title, t.contact.intro);
+}
 export default async function Page({
   params,
 }: {

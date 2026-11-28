@@ -3,6 +3,8 @@
 // intentionally left in the data files for a Phase 2 CMS multilingual workflow.
 export const en = {
   common: {
+    englishPreview:
+      "Detailed guidance is available in English in this preview.",
     verifyNote: "Verify with official sources before you travel",
     skipToContent: "Skip to content",
     loading: "Loading VisitBurundi",
@@ -30,6 +32,8 @@ export const en = {
     heritage: "Heritage",
   },
   header: {
+    homeLink: "VisitBurundi home",
+    mainNavigation: "Main navigation",
     previewEdition: "PREVIEW EDITION",
     previewTagline: "A first look at journeys through Burundi",
     planYourTrip: "Plan your trip",
@@ -74,15 +78,16 @@ export const en = {
     accept: "Accept preference",
   },
   home: {
-    badge: "East Africa, at a different pace",
-    title1: "A different rhythm.",
-    title2: "A deeper journey.",
+    title1: "Explore Burundi.",
+    title2: "From lake to highlands.",
+    heroAlt: "Lake Tanganyika at Bujumbura",
+    metaTitle: "Burundi travel guide",
+    metaDescription:
+      "Explore Lake Tanganyika, Burundi’s highlands and living traditions. Find destinations, sample itineraries and practical guidance for planning a visit.",
     intro:
       "Follow the lake into the hills. Find stories in the beat of a drum. Make room for Burundi.",
     findYourBurundi: "Find your Burundi",
     heroCredit: "Lake Tanganyika, Bujumbura · Photo: Edouard mhg",
-    heroAside1: "Between water and the highlands.",
-    heroAside2: "A country to get to know",
     quickFacts: [
       { label: "Currency", value: "Burundian franc", note: "BIF" },
       {

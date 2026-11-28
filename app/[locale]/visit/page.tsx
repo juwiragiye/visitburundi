@@ -2,17 +2,24 @@ import type { Metadata } from "next";
 import { Container, PageIntro, Accordion, ButtonLink } from "@/components/ui";
 import { practicalInfo } from "@/data/practicalInfo";
 import { getDictionary } from "@/lib/i18n";
-export const metadata: Metadata = {
-  title: "Plan your visit",
-  description:
-    "General preparation guidance and official sources for travel to Burundi.",
-};
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = getDictionary(locale);
+  return pageMetadata(locale, "/visit", t.visit.title, t.visit.intro);
+}
 export default async function Page({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }) {
-  const t = getDictionary((await params).locale);
+  const { locale } = await params;
+  const t = getDictionary(locale);
   return (
     <>
       <PageIntro
@@ -38,14 +45,21 @@ export default async function Page({
             <h2 className="mb-7 font-display text-4xl">
               {t.visit.practicalTitle}
             </h2>
+            {locale !== "en" && (
+              <p className="mb-4 text-sm text-earth">
+                {t.common.englishPreview}
+              </p>
+            )}
             <Accordion
               items={practicalInfo.map((info) => ({
                 title: info.title,
+                titleLang: "en",
                 content: (
                   <>
-                    <p>{info.body}</p>
+                    <p lang="en">{info.body}</p>
                     <a
                       href={info.source}
+                      lang="en"
                       className="mt-4 inline-block min-h-11 py-2 text-sm font-semibold text-forest underline"
                     >
                       {info.sourceLabel} ↗

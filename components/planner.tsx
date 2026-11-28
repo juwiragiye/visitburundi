@@ -1,7 +1,8 @@
 "use client";
+import { destinationCopy, itineraryCopy } from "@/lib/i18n/preview-content";
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/localized-link";
 import {
   ArrowUp,
   ArrowDown,
@@ -16,11 +17,12 @@ import { sampleItineraries } from "@/data/sampleItineraries";
 import { Button, Input, Select } from "./ui";
 import { Modal, Tabs, useToast } from "./ui/interactive";
 import { useTrip } from "./trip-context";
-import { useTranslations } from "@/components/i18n";
+import { useLocale, useTranslations } from "@/components/i18n";
 // Phase 2: add optional accounts without making authentication a prerequisite for discovery.
 export function Planner() {
   const { trip, save, storageFailed } = useTrip();
   const t = useTranslations();
+  const locale = useLocale();
   const params = useSearchParams();
   const toast = useToast();
   const [search, setSearch] = useState("");
@@ -86,7 +88,7 @@ export function Planner() {
                     <ul className="mt-4 max-h-[510px] divide-y divide-sand overflow-y-auto">
                       {destinations
                         .filter((d) =>
-                          `${d.name} ${d.category}`
+                          `${destinationCopy(locale, d).name} ${d.category}`
                             .toLowerCase()
                             .includes(search.toLowerCase()),
                         )
@@ -100,7 +102,7 @@ export function Planner() {
                                 href={`/destinations/${d.slug}`}
                                 className="text-sm font-semibold hover:underline"
                               >
-                                {d.name}
+                                {destinationCopy(locale, d).name}
                               </Link>
                               <p className="mt-1 text-xs text-earth">
                                 {d.region}
@@ -125,7 +127,9 @@ export function Planner() {
                                     },
                                   ],
                                 });
-                                toast(`${d.name} ${t.plan.addedToDay1}`);
+                                toast(
+                                  `${destinationCopy(locale, d).name} ${t.plan.addedToDay1}`,
+                                );
                               }}
                             >
                               <Plus size={18} />
@@ -134,7 +138,7 @@ export function Planner() {
                         ))}
                     </ul>
                     {!destinations.some((d) =>
-                      `${d.name} ${d.category}`
+                      `${destinationCopy(locale, d).name} ${d.category}`
                         .toLowerCase()
                         .includes(search.toLowerCase()),
                     ) && (
@@ -159,12 +163,13 @@ export function Planner() {
                     >
                       {sampleItineraries.map((s) => (
                         <option key={s.id} value={s.id}>
-                          {s.days} {t.common.days} · {s.title}
+                          {s.days} {t.common.days} ·{" "}
+                          {itineraryCopy(locale, s).title}
                         </option>
                       ))}
                     </Select>
                     <p className="mt-4 text-sm leading-relaxed text-earth">
-                      {selectedSample.description}
+                      {itineraryCopy(locale, selectedSample).description}
                     </p>
                     <ol className="my-5 space-y-3 text-sm">
                       {selectedSample.stops.map((s, i) => (

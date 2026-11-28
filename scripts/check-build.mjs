@@ -16,15 +16,32 @@ assert.equal(
   "20 content pages x 3 locales plus the custom 404 must be generated",
 );
 const localeSegments = ["en", "fr", "rn"];
-// Root-relative links resolve through the default locale; locale-prefixed
-// links resolve to their own segment.
-function hrefToFile(href) {
-  const first = href.split("/")[1] ?? "";
-  if (localeSegments.includes(first)) return `${href.slice(1)}.html`;
-  return `en${href}.html`;
-}
 for (const path of pages) {
   const html = readFileSync(path, "utf8");
+  const pagePath = relative(root, path).replace(/\.html$/, "");
+  const [locale, ...segments] = pagePath.split("/");
+  if (localeSegments.includes(locale)) {
+    assert.ok(
+      html.includes(`<html lang="${locale}"`),
+      `${path}: document language`,
+    );
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    assert.ok(canonical, `${path}: canonical URL`);
+    assert.equal(new URL(canonical).pathname, `/${pagePath}`);
+    for (const language of [...localeSegments, "x-default"]) {
+      const targetLocale = language === "x-default" ? "en" : language;
+      const target = new URL(
+        [targetLocale, ...segments].join("/"),
+        new URL("/", canonical),
+      );
+      assert.ok(
+        html.includes(
+          `<link rel="alternate" hrefLang="${language}" href="${target.href}"`,
+        ),
+        `${path}: alternate for ${language}`,
+      );
+    }
+  }
   assert.equal(
     (html.match(/<main(?:\s|>)/g) ?? []).length,
     1,
@@ -52,7 +69,7 @@ for (const path of pages) {
       continue;
     if (href === "/") continue;
     assert.ok(
-      existsSync(join(root, hrefToFile(href))) || existsSync(`public${href}`),
+      existsSync(join(root, `${href}.html`)) || existsSync(`public${href}`),
       `${relative(root, path)}: valid internal link ${href}`,
     );
   }
@@ -70,5 +87,5 @@ for (const [name, width, height] of [
   assert.equal(png.readUInt32BE(20), height);
 }
 console.log(
-  `Checked ${pages.length} generated pages, landmarks, noindex, internal links, image alts/paths, robots and PNG dimensions.`,
+  `Checked ${pages.length} generated pages, landmarks, language alternates, canonicals, noindex, internal links, image alts/paths, robots and PNG dimensions.`,
 );

@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/localized-link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowUp, ArrowUpRight, Globe2, Menu } from "lucide-react";
@@ -8,7 +8,12 @@ import { Button, ButtonLink, Container, Select } from "./ui";
 import { Modal } from "./ui/interactive";
 import { useStoredValue, writeStorage } from "@/lib/storage";
 import { useLocale, useTranslations } from "@/components/i18n";
-import { locales, type Locale } from "@/lib/i18n";
+import {
+  localeNames,
+  locales,
+  localizedPath,
+  type Locale,
+} from "@/lib/i18n/locales";
 
 export function Header() {
   const t = useTranslations();
@@ -35,9 +40,11 @@ export function Header() {
   const routePath =
     segments.length > 1 ? `/${segments.slice(1).join("/")}` : "/";
 
-  function switchLocale(next: string) {
-    const nextSegments = [next, ...segments.slice(1)];
-    router.push(`/${nextSegments.join("/")}`);
+  function switchLocale(next: Locale) {
+    document.cookie = `NEXT_LOCALE=${next}; Path=/; SameSite=Lax; Max-Age=31536000`;
+    router.push(
+      `${localizedPath(next, routePath)}${window.location.search}${window.location.hash}`,
+    );
   }
 
   return (
@@ -55,14 +62,14 @@ export function Header() {
       >
         <Container className="flex h-20 items-center justify-between gap-4">
           <Link
-            href={`/${locale}`}
-            aria-label="VisitBurundi home"
+            href="/"
+            aria-label={t.header.homeLink}
             className="shrink-0 text-forest"
           >
             <Wordmark />
           </Link>
           <nav
-            aria-label="Main navigation"
+            aria-label={t.header.mainNavigation}
             className="hidden items-center gap-6 xl:flex"
           >
             {links.map((link) => (
@@ -90,12 +97,12 @@ export function Header() {
               <Select
                 id="language"
                 value={locale}
-                onChange={(e) => switchLocale(e.target.value)}
-                className="min-h-10 w-16 border-0 bg-transparent px-2 py-1 text-xs"
+                onChange={(e) => switchLocale(e.target.value as Locale)}
+                className="min-h-10 w-24 border-0 bg-transparent px-2 py-1 text-xs"
               >
                 {locales.map((l) => (
                   <option key={l} value={l}>
-                    {l.toUpperCase()}
+                    {localeNames[l]}
                   </option>
                 ))}
               </Select>
@@ -122,7 +129,7 @@ export function Header() {
         onClose={() => setOpen(false)}
         title={t.header.mobileMenuTitle}
       >
-        <nav aria-label="Mobile navigation" className="flex flex-col">
+        <nav aria-label={t.header.mobileMenuTitle} className="flex flex-col">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -145,7 +152,7 @@ export function Header() {
           >
             {t.header.contactPartnerships}
           </Link>
-          <div className="flex gap-2 py-4">
+          <div className="flex flex-wrap gap-2 py-4">
             {locales.map((l: Locale) => (
               <button
                 key={l}
@@ -156,7 +163,7 @@ export function Header() {
                 aria-pressed={locale === l}
                 className={`rounded-full border px-4 py-2 text-sm ${locale === l ? "border-forest bg-forest text-white" : "border-sand text-forest"}`}
               >
-                {l.toUpperCase()}
+                {localeNames[l]}
               </button>
             ))}
           </div>
