@@ -4,25 +4,44 @@
   --font-display: var(--font-editorial);
 }
 @theme {
-  --color-forest: #123d25;
-  --color-forest-light: #236b35;
-  --color-warm-red: #bd1236;
-  --color-lake: #256779;
-  --color-earth: #536052;
-  --color-sand: #dfe7df;
-  --color-ivory: #fcfdf9;
-  --color-canvas: #f4f0e6;
+  --color-forest: light-dark(#123d25, #b5dbb7);
+  --color-forest-solid: light-dark(#123d25, #204d33);
+  --color-red-solid: #bd1236;
+  --color-surface: light-dark(#fff, #192820);
+  --color-map: light-dark(#b9cdb3, #344e3d);
+  --color-map-hover: light-dark(#a0bea3, #405e49);
+  --color-forest-light: light-dark(#236b35, #91c99b);
+  --color-forest-solid-hover: light-dark(#236b35, #2b6242);
+  --color-warm-red: light-dark(#bd1236, #ff9da7);
+  --color-lake: light-dark(#256779, #9bd5e3);
+  --color-earth: light-dark(#536052, #b0c0b4);
+  --color-sand: light-dark(#dfe7df, #34483c);
+  --color-ivory: light-dark(#fcfdf9, #111c16);
+  --color-canvas: light-dark(#f4f0e6, #25281e);
   --color-flag-green: #40ad23;
   --color-flag-red: #ce1033;
-  --color-ink: #202d25;
-  --color-sage: #e4efdf;
+  --color-ink: light-dark(#202d25, #eef4ed);
+  --color-sage: light-dark(#e4efdf, #263c30);
   --radius-editorial: 1.5rem;
-  --shadow-lift: 0 16px 50px #123d2518;
+  --shadow-lift: 0 16px 50px light-dark(#123d2518, #0005);
   --spacing-gutter: clamp(1.25rem, 4vw, 3rem);
   --text-display: clamp(3.5rem, 7vw, 7rem);
   --text-display--line-height: 1.02;
 }
 @layer base {
+  :root {
+    color-scheme: light;
+  }
+  @media screen {
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+    }
+  }
+  @media screen and (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      color-scheme: dark;
+    }
+  }
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 7rem;
@@ -60,6 +79,9 @@
     }
   }
   @media print {
+    :root {
+      color-scheme: light;
+    }
     header,
     footer,
     nav,

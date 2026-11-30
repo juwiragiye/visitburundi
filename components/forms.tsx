@@ -159,7 +159,7 @@ export function ContactForm() {
           rows={5}
           required
           minLength={20}
-          className="w-full rounded-xl border border-earth/40 bg-white p-4"
+          className="w-full rounded-xl border border-earth/40 bg-surface p-4"
           aria-invalid={!!errors.message}
           aria-describedby="message-error"
         />

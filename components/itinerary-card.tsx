@@ -11,7 +11,7 @@ export function ItineraryCard({ trip }: { trip: SampleItinerary }) {
   const t = useTranslations();
   const { title, description } = itineraryCopy(useLocale(), trip);
   return (
-    <article className="overflow-hidden rounded-2xl border border-sand bg-white">
+    <article className="overflow-hidden rounded-2xl border border-sand bg-surface">
       <div className="relative aspect-[16/9]">
         <Image
           src={images[trip.imageKey]}

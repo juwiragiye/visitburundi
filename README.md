@@ -42,6 +42,10 @@ Node.js 22.18+ (or Node.js 24 LTS), npm. Run `npm ci`, then `npm run dev` and op
 
 Preview indexing is disabled with noindex metadata and a crawl block in `robots.ts`. At launch, set the approved public origin in `lib/site.ts`, review the localized pages and their canonical and hreflang tags, remove the preview crawl block and noindex metadata, and advertise the sitemap in robots.txt. Until then, the SEO Lighthouse score may reflect the intentional noindex policy.
 
+## Appearance
+
+The header appearance control offers System, Light, and Dark. System follows the device setting. The chosen preference stays in this browser and applies across all three languages.
+
 ## Placeholder content to replace
 
 - [x] Previous destination and landscape photos: replaced with the stakeholder-supplied image set in `public/images/`.

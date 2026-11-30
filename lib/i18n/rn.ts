@@ -33,6 +33,12 @@ export const rn = {
     food: "Ibifungurwa",
     heritage: "Umurage",
   },
+  theme: {
+    label: "Uburyo bwo kwerekana",
+    system: "Nk’uko igikoresho gitegekanijwe",
+    light: "Umuco",
+    dark: "Umwiza",
+  },
   header: {
     homeLink: "Intango ya VisitBurundi",
     mainNavigation: "Urutonde nyamukuru",

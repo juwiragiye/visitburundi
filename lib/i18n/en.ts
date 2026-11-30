@@ -31,6 +31,12 @@ export const en = {
     food: "Food",
     heritage: "Heritage",
   },
+  theme: {
+    label: "Appearance",
+    system: "System",
+    light: "Light",
+    dark: "Dark",
+  },
   header: {
     homeLink: "VisitBurundi home",
     mainNavigation: "Main navigation",

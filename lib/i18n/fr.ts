@@ -30,6 +30,12 @@ export const fr = {
     food: "Gastronomie",
     heritage: "Patrimoine",
   },
+  theme: {
+    label: "Apparence",
+    system: "Système",
+    light: "Clair",
+    dark: "Sombre",
+  },
   header: {
     homeLink: "Accueil VisitBurundi",
     mainNavigation: "Navigation principale",

@@ -13,7 +13,7 @@ export function Footer({ t }: { t: Dictionary }) {
     { href: "/visit", label: t.nav.visit },
   ];
   return (
-    <footer className="bg-forest pt-16 pb-8 text-ivory">
+    <footer className="bg-forest-solid pt-16 pb-8 text-white">
       <Container>
         <div className="grid gap-12 border-b border-white/20 pb-14 lg:grid-cols-[1.2fr_1fr_1.4fr]">
           <div>

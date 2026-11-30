@@ -44,8 +44,8 @@ export function BurundiMap() {
                   onClick={() => setSelected(province)}
                   className={
                     active
-                      ? "cursor-pointer fill-forest"
-                      : "cursor-pointer fill-[#b9cdb3] hover:fill-[#a0bea3]"
+                      ? "cursor-pointer fill-forest-solid"
+                      : "cursor-pointer fill-map hover:fill-map-hover"
                   }
                 />
                 <text
@@ -73,7 +73,7 @@ export function BurundiMap() {
         </figcaption>
       </figure>
 
-      <div className="min-w-0 bg-white px-5 py-7 sm:p-10">
+      <div className="min-w-0 bg-surface px-5 py-7 sm:p-10">
         <fieldset>
           <legend className="text-sm font-semibold text-forest">
             {map.chooseProvince}
@@ -85,7 +85,7 @@ export function BurundiMap() {
                 key={province}
                 onClick={() => setSelected(province)}
                 aria-pressed={selected === province}
-                className={`min-h-11 rounded-full border px-3.5 text-sm font-medium ${selected === province ? "border-forest bg-forest text-white" : "border-sand text-forest hover:bg-sage"}`}
+                className={`min-h-11 rounded-full border px-3.5 text-sm font-medium ${selected === province ? "border-forest-solid bg-forest-solid text-white" : "border-sand text-forest hover:bg-sage"}`}
               >
                 {province}
               </button>
