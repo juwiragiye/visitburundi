@@ -28,7 +28,7 @@ export default async function Page({
         description={t.visit.intro}
       />
       <Container className="pb-24">
-        <div className="mb-10 rounded-2xl border border-warm-red/30 bg-white p-6">
+        <div className="mb-10 rounded-2xl border border-warm-red/30 bg-surface p-6">
           <h2 className="font-semibold text-warm-red">{t.visit.verifyTitle}</h2>
           <p className="mt-3 text-sm leading-7 text-earth">
             {t.visit.verifyBody}

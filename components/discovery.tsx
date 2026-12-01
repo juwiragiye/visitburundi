@@ -49,7 +49,7 @@ export function IntentSearch() {
             name="q"
             list="destination-options"
             placeholder={t.intent.destinationPlaceholder}
-            className="border-0 bg-white"
+            className="border-0 bg-surface"
           />
           <datalist id="destination-options">
             {destinations.map((d) => (
@@ -68,7 +68,7 @@ export function IntentSearch() {
             id="intent-date"
             name="date"
             type="date"
-            className="min-w-0 border-0 bg-white"
+            className="min-w-0 border-0 bg-surface"
           />
         </div>
         <div>
@@ -88,7 +88,7 @@ export function IntentSearch() {
           </Select>
         </div>
         <Button
-          className="self-end bg-warm-red hover:bg-warm-red/90"
+          className="self-end bg-red-solid hover:bg-red-solid/90"
           type="submit"
         >
           {t.intent.submit} <ArrowRight size={18} />
@@ -137,7 +137,7 @@ export function DestinationExplorer() {
   });
   return (
     <>
-      <div className="rounded-2xl border border-sand bg-white p-5">
+      <div className="rounded-2xl border border-sand bg-surface p-5">
         <div className="mb-4 flex items-center gap-2 text-sm font-semibold">
           <SlidersHorizontal size={16} /> {t.destinations.filtersTitle}
         </div>

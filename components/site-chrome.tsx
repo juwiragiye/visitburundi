@@ -3,6 +3,7 @@ import Link from "@/components/localized-link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowUp, ArrowUpRight, Globe2, Menu } from "lucide-react";
+import { ThemeSelect } from "./theme-select";
 import { Wordmark } from "./brand";
 import { Button, ButtonLink, Container, Select } from "./ui";
 import { Modal } from "./ui/interactive";
@@ -31,6 +32,7 @@ export function Header() {
   const links = [
     { href: "/destinations", label: t.nav.destinations },
     { href: "/experiences", label: t.nav.experiences },
+    { href: "/hotels", label: t.nav.hotels },
     { href: "/plan", label: t.nav.plan },
     { href: "/visit", label: t.nav.visit },
     { href: "/about", label: t.nav.about },
@@ -52,7 +54,7 @@ export function Header() {
       <div
         role="region"
         aria-label={t.header.previewEdition}
-        className="bg-forest px-5 py-2 text-center text-[11px] tracking-[0.12em] text-ivory"
+        className="bg-forest-solid px-5 py-2 text-center text-[11px] tracking-[0.12em] text-white"
       >
         {t.header.previewEdition} <span className="mx-2 opacity-50">/</span>{" "}
         {t.header.previewTagline}
@@ -70,7 +72,7 @@ export function Header() {
           </Link>
           <nav
             aria-label={t.header.mainNavigation}
-            className="hidden items-center gap-6 xl:flex"
+            className="hidden items-center gap-4 xl:flex 2xl:gap-6"
           >
             {links.map((link) => (
               <Link
@@ -88,7 +90,8 @@ export function Header() {
               </Link>
             ))}
           </nav>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-1 sm:gap-3">
+            <ThemeSelect />
             <div className="hidden items-center gap-1 md:flex">
               <Globe2 size={16} />
               <label htmlFor="language" className="sr-only">
@@ -161,7 +164,7 @@ export function Header() {
                   setOpen(false);
                 }}
                 aria-pressed={locale === l}
-                className={`rounded-full border px-4 py-2 text-sm ${locale === l ? "border-forest bg-forest text-white" : "border-sand text-forest"}`}
+                className={`rounded-full border px-4 py-2 text-sm ${locale === l ? "border-forest-solid bg-forest-solid text-white" : "border-sand text-forest"}`}
               >
                 {localeNames[l]}
               </button>

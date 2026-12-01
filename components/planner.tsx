@@ -62,7 +62,7 @@ export function Planner() {
   return (
     <div className="grid items-start gap-8 lg:grid-cols-[.8fr_1.3fr]">
       <aside className="space-y-6">
-        <div className="rounded-2xl border border-sand bg-white p-6">
+        <div className="rounded-2xl border border-sand bg-surface p-6">
           <h2 className="mb-5 font-display text-3xl">{t.plan.startingPoint}</h2>
           <Tabs
             key={params.get("sample") ?? "custom"}
@@ -214,7 +214,7 @@ export function Planner() {
       </aside>
       <section
         aria-labelledby="journey-heading"
-        className="rounded-2xl border border-sand bg-white p-5 sm:p-8"
+        className="rounded-2xl border border-sand bg-surface p-5 sm:p-8"
       >
         <div className="flex flex-wrap items-start justify-between gap-5">
           <div>

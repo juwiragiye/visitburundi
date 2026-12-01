@@ -1,3 +1,4 @@
+import { ThemeScript } from "@/components/theme-script";
 import type { Metadata } from "next";
 import "../globals.css";
 import { body, editorial } from "../fonts";
@@ -33,9 +34,13 @@ export default async function LocaleLayout({
   const t = getDictionary(locale);
   return (
     <html
+      suppressHydrationWarning
       lang={locale}
       className={`${body.variable} ${editorial.variable} antialiased`}
     >
+      <head>
+        <ThemeScript />
+      </head>
       <body>
         <ToastProvider>
           <TripProvider>

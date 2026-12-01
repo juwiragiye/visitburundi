@@ -5,6 +5,7 @@ const routes = [
   "/",
   "/destinations",
   "/destinations/lake-tanganyika",
+  "/hotels",
   "/plan",
   "/visit",
   "/about",

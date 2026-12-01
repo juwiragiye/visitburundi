@@ -31,6 +31,12 @@ export const en = {
     food: "Food",
     heritage: "Heritage",
   },
+  theme: {
+    label: "Appearance",
+    system: "System",
+    light: "Light",
+    dark: "Dark",
+  },
   header: {
     homeLink: "VisitBurundi home",
     mainNavigation: "Main navigation",
@@ -46,6 +52,7 @@ export const en = {
     languageRn: "Kirundi",
   },
   nav: {
+    hotels: "Hotels",
     destinations: "Destinations",
     experiences: "Experiences",
     plan: "Plan",
@@ -210,6 +217,31 @@ export const en = {
     tripFull:
       "Your trip already has 60 stops. Remove a stop before adding another.",
     added: "Added to your trip. Open the planner to choose a day.",
+  },
+  hotels: {
+    eyebrow: "Where to stay",
+    title: "Hotels in Burundi",
+    intro:
+      "Explore places to stay by Lake Tanganyika, in the hills above Bujumbura, and in the heart of Gitega.",
+    lakeCaption: "Lake Tanganyika, Bujumbura",
+    listTitle: "Hotel listings",
+    previewNote:
+      "This starter directory links to the hotels’ own websites. Confirm availability, rates, and accessibility directly with the property.",
+    website: "Hotel website",
+    imageAlt: {
+      "club-du-lac":
+        "A canopy bed and patterned curtains at Hôtel Club du Lac Tanganyika",
+      "kiriri-garden":
+        "A guest room with a white bed and red cushions at Kiriri Garden Hotel",
+      matergo: "The front of Matergo Hotel with balconies and the hotel sign",
+    },
+    descriptions: {
+      "club-du-lac":
+        "A lakeside property on Chaussée d’Uvira, along the shore of Lake Tanganyika.",
+      "kiriri-garden":
+        "A hotel in Bujumbura’s Kiriri neighborhood, overlooking Lake Tanganyika.",
+      matergo: "A hotel on Avenue du Stade in Gitega’s Musinzira neighborhood.",
+    },
   },
   experiences: {
     eyebrow: "Follow your curiosity",

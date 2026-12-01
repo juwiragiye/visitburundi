@@ -45,7 +45,7 @@ export default async function Page({
             sizes="(min-width: 1280px) 1184px, 100vw"
             className="object-cover"
           />
-          <span className="absolute right-4 bottom-4 rounded bg-forest px-3 py-1 text-xs text-white">
+          <span className="absolute right-4 bottom-4 rounded bg-forest-solid px-3 py-1 text-xs text-white">
             {t.common.photograph}
           </span>
         </div>

@@ -33,6 +33,12 @@ export const rn = {
     food: "Ibifungurwa",
     heritage: "Umurage",
   },
+  theme: {
+    label: "Uburyo bwo kwerekana",
+    system: "Nk’uko igikoresho gitegekanijwe",
+    light: "Umuco",
+    dark: "Umwiza",
+  },
   header: {
     homeLink: "Intango ya VisitBurundi",
     mainNavigation: "Urutonde nyamukuru",
@@ -48,6 +54,7 @@ export const rn = {
     languageRn: "Ikirundi",
   },
   nav: {
+    hotels: "Amahoteri",
     destinations: "Ahantu",
     experiences: "Uburambe",
     plan: "Gutegura",
@@ -211,6 +218,32 @@ export const rn = {
     tripFull:
       "Urugendo rwawe rufise imice 60. Kuraho umwe imbere yo kongera uwundi.",
     added: "Congewe mu rugendo rwawe. Ukingure gutegura kugira uhitamwo umusi.",
+  },
+  hotels: {
+    eyebrow: "Aho kurara",
+    title: "Amahoteri mu Burundi",
+    intro:
+      "Raba aho worara ku nkengera z’ikiyaga Tanganyika, mu misozi ihanamye i Bujumbura no hagati mu gisagara ca Gitega.",
+    lakeCaption: "Ikiyaga Tanganyika, Bujumbura",
+    listTitle: "Urutonde rw’amahoteri",
+    previewNote:
+      "Uru rutonde rw’intango rukwereka imbuga z’amahoteri. Baza ihoteri nimba hari ivyumba, ibiciro vyavyo n’ingene abantu bafise ubumuga bashobora kuhagenda.",
+    website: "Urubuga rw’ihoteri",
+    imageAlt: {
+      "club-du-lac":
+        "Igitanda gitwikiriye n’amarido ashushanyije muri Hôtel Club du Lac Tanganyika",
+      "kiriri-garden":
+        "Icumba kirimwo igitanda gitwikiriwe igitambara cera n’imisego itukura muri Kiriri Garden Hotel",
+      matergo: "Imbere ya Matergo Hotel, amabaraza n’icapa c’izina ry’ihoteri",
+    },
+    descriptions: {
+      "club-du-lac":
+        "Ihoteri iri kw’ibarabara Chaussée d’Uvira, ku nkengera z’ikiyaga Tanganyika.",
+      "kiriri-garden":
+        "Ihoteri iri mu karere ka Kiriri i Bujumbura, aho ushobora kubona ikiyaga Tanganyika.",
+      matergo:
+        "Ihoteri iri kw’ibarabara Avenue du Stade, muri Musinzira i Gitega.",
+    },
   },
   experiences: {
     eyebrow: "Kurikira icipfuzo cawe",

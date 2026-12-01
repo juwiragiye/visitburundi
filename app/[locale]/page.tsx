@@ -177,7 +177,7 @@ export default async function Home({
                 <Link
                   href={`/experiences#${e.slug}`}
                   key={e.slug}
-                  className="group rounded-2xl border border-sand p-6 transition hover:-translate-y-1 hover:bg-white hover:shadow-lift"
+                  className="group rounded-2xl border border-sand p-6 transition hover:-translate-y-1 hover:bg-surface hover:shadow-lift"
                 >
                   <div className="flex items-center justify-between">
                     <Icon
@@ -202,7 +202,7 @@ export default async function Home({
           </div>
         </Container>
       </Section>
-      <Section className="bg-forest text-ivory">
+      <Section className="bg-forest-solid text-white">
         <Container>
           <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
             <div>
@@ -237,7 +237,7 @@ export default async function Home({
           <BurundiMap />
         </Container>
       </Section>
-      <Section className="border-y border-sand bg-white">
+      <Section className="border-y border-sand bg-surface">
         <Container className="grid gap-10 md:grid-cols-2">
           <div>
             <Compass

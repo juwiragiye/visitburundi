@@ -1,3 +1,4 @@
+import { ThemeScript } from "@/components/theme-script";
 import type { Metadata } from "next";
 import "./globals.css";
 import { siteUrl } from "@/lib/site";
@@ -12,9 +13,13 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <html
+      suppressHydrationWarning
       lang="en"
       className={`${body.variable} ${editorial.variable} antialiased`}
     >
+      <head>
+        <ThemeScript />
+      </head>
       <body>
         <main id="main-content">
           <Container className="py-28 text-center">

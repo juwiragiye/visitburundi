@@ -4,7 +4,7 @@ import type { ComponentProps, ReactNode } from "react";
 export const buttonStyles =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50";
 export const buttonVariants = {
-  primary: "bg-forest text-white hover:bg-forest-light",
+  primary: "bg-forest-solid text-white hover:bg-forest-solid-hover",
   outline: "border border-forest bg-transparent text-forest hover:bg-sage",
   sage: "bg-sand text-forest hover:bg-sage",
   light: "bg-ivory text-forest hover:bg-sand",
@@ -51,7 +51,7 @@ export function Section({
 export function Card({ className = "", ...props }: ComponentProps<"article">) {
   return (
     <article
-      className={`overflow-hidden rounded-2xl border border-sand bg-white ${className}`}
+      className={`overflow-hidden rounded-2xl border border-sand bg-surface ${className}`}
       {...props}
     />
   );
@@ -74,7 +74,7 @@ export function Badge({
 export function Input({ className = "", ...props }: ComponentProps<"input">) {
   return (
     <input
-      className={`min-h-12 w-full rounded-xl border border-earth/40 bg-white px-4 py-3 text-base text-ink ${className}`}
+      className={`min-h-12 w-full rounded-xl border border-earth/40 bg-surface px-4 py-3 text-base text-ink ${className}`}
       {...props}
     />
   );
@@ -82,7 +82,7 @@ export function Input({ className = "", ...props }: ComponentProps<"input">) {
 export function Select({ className = "", ...props }: ComponentProps<"select">) {
   return (
     <select
-      className={`min-h-12 w-full rounded-xl border border-earth/40 bg-white px-4 py-3 text-base text-ink ${className}`}
+      className={`min-h-12 w-full rounded-xl border border-earth/40 bg-surface px-4 py-3 text-base text-ink ${className}`}
       {...props}
     />
   );

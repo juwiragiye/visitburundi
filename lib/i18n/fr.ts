@@ -30,6 +30,12 @@ export const fr = {
     food: "Gastronomie",
     heritage: "Patrimoine",
   },
+  theme: {
+    label: "Apparence",
+    system: "Système",
+    light: "Clair",
+    dark: "Sombre",
+  },
   header: {
     homeLink: "Accueil VisitBurundi",
     mainNavigation: "Navigation principale",
@@ -45,6 +51,7 @@ export const fr = {
     languageRn: "Kirundi",
   },
   nav: {
+    hotels: "Hôtels",
     destinations: "Destinations",
     experiences: "Expériences",
     plan: "Planifier",
@@ -214,6 +221,32 @@ export const fr = {
       "Votre voyage compte déjà 60 étapes. Retirez-en une avant d’en ajouter une autre.",
     added:
       "Ajoutée à votre voyage. Ouvrez le planificateur pour choisir un jour.",
+  },
+  hotels: {
+    eyebrow: "Où séjourner",
+    title: "Hôtels au Burundi",
+    intro:
+      "Découvrez où séjourner au bord du lac Tanganyika, sur les hauteurs de Bujumbura et au cœur de Gitega.",
+    lakeCaption: "Lac Tanganyika, Bujumbura",
+    listTitle: "Adresses d’hôtels",
+    previewNote:
+      "Cette première liste renvoie aux sites des hôtels. Vérifiez les disponibilités, les tarifs et l’accessibilité directement auprès de chaque établissement.",
+    website: "Site de l’hôtel",
+    imageAlt: {
+      "club-du-lac":
+        "Un lit à baldaquin et des rideaux à motifs à l’Hôtel Club du Lac Tanganyika",
+      "kiriri-garden":
+        "Une chambre avec un lit blanc et des coussins rouges au Kiriri Garden Hotel",
+      matergo: "La façade du Matergo Hotel avec ses balcons et son enseigne",
+    },
+    descriptions: {
+      "club-du-lac":
+        "Un hôtel sur la chaussée d’Uvira, au bord du lac Tanganyika.",
+      "kiriri-garden":
+        "Un hôtel dans le quartier de Kiriri, à Bujumbura, qui surplombe le lac Tanganyika.",
+      matergo:
+        "Un hôtel avenue du Stade, dans le quartier de Musinzira à Gitega.",
+    },
   },
   experiences: {
     eyebrow: "Suivez votre curiosité",

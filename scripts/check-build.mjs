@@ -12,8 +12,8 @@ const pages = files(root).filter(
 );
 assert.equal(
   pages.length,
-  61,
-  "20 content pages x 3 locales plus the custom 404 must be generated",
+  64,
+  "21 content pages x 3 locales plus the custom 404 must be generated",
 );
 const localeSegments = ["en", "fr", "rn"];
 for (const path of pages) {

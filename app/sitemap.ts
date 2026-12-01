@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/destinations",
     "/experiences",
+    "/hotels",
     "/plan",
     "/visit",
     "/about",

@@ -54,7 +54,7 @@ export function Tabs({
               setActive(next);
               refs.current[next]?.focus();
             }}
-            className={`min-h-11 rounded-full px-5 py-2 text-sm ${active === i ? "bg-forest text-white" : "border border-sand bg-white text-forest"}`}
+            className={`min-h-11 rounded-full px-5 py-2 text-sm ${active === i ? "bg-forest-solid text-white" : "border border-sand bg-surface text-forest"}`}
           >
             {item.label}
           </button>
@@ -100,7 +100,7 @@ export function Modal({
       aria-labelledby={id}
       onCancel={onClose}
       onClose={onClose}
-      className="m-auto max-h-[85svh] w-[calc(100%_-_2rem)] max-w-lg overflow-y-auto rounded-2xl bg-ivory p-6 text-ink shadow-lift backdrop:bg-forest/60"
+      className="m-auto max-h-[85svh] w-[calc(100%_-_2rem)] max-w-lg overflow-y-auto rounded-2xl bg-ivory p-6 text-ink shadow-lift backdrop:bg-forest-solid/60"
     >
       <div className="mb-5 flex items-start justify-between gap-4">
         <h2 id={id} className="font-display text-3xl">
@@ -127,7 +127,7 @@ export function Toast({ message }: { message: string }) {
       aria-live="polite"
       className={
         message
-          ? "fixed right-5 bottom-6 left-5 z-[70] mx-auto max-w-md rounded-xl bg-forest px-6 py-4 text-white shadow-lift"
+          ? "fixed right-5 bottom-6 left-5 z-[70] mx-auto max-w-md rounded-xl bg-forest-solid px-6 py-4 text-white shadow-lift"
           : "sr-only"
       }
     >

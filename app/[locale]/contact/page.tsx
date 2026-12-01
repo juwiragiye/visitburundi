@@ -36,7 +36,7 @@ export default async function Page({
             {t.contact.asideNote}
           </p>
         </aside>
-        <div className="rounded-2xl border border-sand bg-white p-6 sm:p-8">
+        <div className="rounded-2xl border border-sand bg-surface p-6 sm:p-8">
           <h2 className="mb-7 font-display text-3xl">{t.contact.formTitle}</h2>
           <ContactForm />
         </div>

@@ -42,11 +42,20 @@ Node.js 22.18+ (or Node.js 24 LTS), npm. Run `npm ci`, then `npm run dev` and op
 
 Preview indexing is disabled with noindex metadata and a crawl block in `robots.ts`. At launch, set the approved public origin in `lib/site.ts`, review the localized pages and their canonical and hreflang tags, remove the preview crawl block and noindex metadata, and advertise the sitemap in robots.txt. Until then, the SEO Lighthouse score may reflect the intentional noindex policy.
 
+## Appearance
+
+The header appearance control offers System, Light, and Dark. System follows the device setting. The chosen preference stays in this browser and applies across all three languages.
+
+## Hotels directory
+
+The localized Hotels page starts with three listings in Bujumbura and Gitega. Listings link to the properties’ own websites and show no prices or live availability. The hero uses a regional photograph of Lake Tanganyika. Each card uses a property photograph sourced from its official site for the stakeholder preview.
+
 ## Placeholder content to replace
 
 - [x] Previous destination and landscape photos: replaced with the stakeholder-supplied image set in `public/images/`.
 - [x] Replaced the illustrative map with the five current provinces and a province-by-province guide to featured places.
 - [ ] Draft About/vision copy and roadmap: obtain stakeholder approval.
+- [ ] Hotels directory: broaden the starter selection after stakeholder review.
 - [ ] Sample itineraries: have local reviewers check the three route outlines and keep the examples clearly labeled.
 - [ ] Contact and newsletter forms validate locally and never send or retain submissions. Connect the submit handlers in `components/forms.tsx` to a server action/email service in Phase 2.
 - [ ] Social channels: the footer lists Instagram and Facebook as placeholders. Add links once the profile URLs are approved.
@@ -62,9 +71,13 @@ Preview indexing is disabled with noindex metadata and a crawl block in `robots.
 - [ ] Entry rules for each travel document, health requirements, transport options, connectivity, and payment availability with official providers.
 - [ ] Cultural interpretation, spelling, museum access, and performance permissions with local custodians.
 - [ ] Verify destination-level locations and access points before publishing any navigational pins. Destination cards use broad geographic regions, while the map uses the current administrative provinces.
+- [ ] Confirm usage rights and attribution for the hotel card photographs before public launch. Sources are recorded in `public/images/CREDITS.md`.
+- [ ] Confirm hotel listings and official links directly with the properties before launch.
 - [ ] Quick facts and all source links again before public launch. No numeric visitor claims, prices, phone numbers, testimonials, endorsements, or partner logos are included.
 
 ## Sources and editorial assumptions
+
+Hotel names and locations are sourced from the [Hôtel Club du Lac Tanganyika](https://www.hotelclubdulac.com/fr/), [Kiriri Garden Hotel](https://kiririgardenhotel.com/), and [Matergo Hotel](https://www.matergohotel.bi/) websites.
 
 Sources checked during implementation (9 November 2026):
 

@@ -60,7 +60,7 @@ export default async function Page({
         <Section
           key={e.slug}
           id={e.slug}
-          className={i % 2 === 0 ? "bg-white" : ""}
+          className={i % 2 === 0 ? "bg-surface" : ""}
         >
           <Container>
             <Eyebrow>
