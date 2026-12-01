@@ -54,6 +54,7 @@ export const rn = {
     languageRn: "Ikirundi",
   },
   nav: {
+    hotels: "Amahoteri",
     destinations: "Ahantu",
     experiences: "Uburambe",
     plan: "Gutegura",
@@ -217,6 +218,25 @@ export const rn = {
     tripFull:
       "Urugendo rwawe rufise imice 60. Kuraho umwe imbere yo kongera uwundi.",
     added: "Congewe mu rugendo rwawe. Ukingure gutegura kugira uhitamwo umusi.",
+  },
+  hotels: {
+    eyebrow: "Aho kurara",
+    title: "Amahoteri mu Burundi",
+    intro:
+      "Raba aho worara ku nkengera z’ikiyaga Tanganyika, mu misozi ihanamye i Bujumbura no hagati mu gisagara ca Gitega.",
+    lakeCaption: "Ikiyaga Tanganyika, Bujumbura",
+    listTitle: "Urutonde rw’amahoteri",
+    previewNote:
+      "Uru rutonde rw’intango rukwereka imbuga z’amahoteri. Baza ihoteri nimba hari ivyumba, ibiciro vyavyo n’ingene abantu bafise ubumuga bashobora kuhagenda.",
+    website: "Urubuga rw’ihoteri",
+    descriptions: {
+      "club-du-lac":
+        "Ihoteri iri kw’ibarabara Chaussée d’Uvira, ku nkengera z’ikiyaga Tanganyika.",
+      "kiriri-garden":
+        "Ihoteri iri mu karere ka Kiriri i Bujumbura, aho ushobora kubona ikiyaga Tanganyika.",
+      matergo:
+        "Ihoteri iri kw’ibarabara Avenue du Stade, muri Musinzira i Gitega.",
+    },
   },
   experiences: {
     eyebrow: "Kurikira icipfuzo cawe",

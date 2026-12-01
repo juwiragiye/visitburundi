@@ -4,7 +4,7 @@ The tourism photographs in this folder were supplied for the stakeholder preview
 
 | Local asset | Preview placement | Credit and license |
 | --- | --- | --- |
-| lake-tanganyika.jpg | Homepage hero, Lake Tanganyika and lakeside itinerary | Edouard mhg, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bujumbura_Burundi_Lac_Tanganyika_24.jpg), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| lake-tanganyika.jpg | Homepage hero, Lake Tanganyika, lakeside itinerary and Hotels hero | Edouard mhg, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bujumbura_Burundi_Lac_Tanganyika_24.jpg), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | burundi-countryside.jpg | Homepage editorial section and About | Pending verification |
 | kibira-forest.jpg | Kibira National Park | Pending verification |
 | ruvubu-river.jpg, ruvubu-landscape.jpg | Ruvubu National Park | Pending verification |

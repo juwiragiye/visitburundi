@@ -32,6 +32,7 @@ export function Header() {
   const links = [
     { href: "/destinations", label: t.nav.destinations },
     { href: "/experiences", label: t.nav.experiences },
+    { href: "/hotels", label: t.nav.hotels },
     { href: "/plan", label: t.nav.plan },
     { href: "/visit", label: t.nav.visit },
     { href: "/about", label: t.nav.about },
@@ -71,7 +72,7 @@ export function Header() {
           </Link>
           <nav
             aria-label={t.header.mainNavigation}
-            className="hidden items-center gap-6 xl:flex"
+            className="hidden items-center gap-4 xl:flex 2xl:gap-6"
           >
             {links.map((link) => (
               <Link

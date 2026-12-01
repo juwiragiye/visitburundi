@@ -9,6 +9,7 @@ export function Footer({ t }: { t: Dictionary }) {
   const exploreLinks = [
     { href: "/destinations", label: t.nav.destinations },
     { href: "/experiences", label: t.nav.experiences },
+    { href: "/hotels", label: t.nav.hotels },
     { href: "/plan", label: t.nav.plan },
     { href: "/visit", label: t.nav.visit },
   ];
