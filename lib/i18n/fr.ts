@@ -232,6 +232,13 @@ export const fr = {
     previewNote:
       "Cette première liste renvoie aux sites des hôtels. Vérifiez les disponibilités, les tarifs et l’accessibilité directement auprès de chaque établissement.",
     website: "Site de l’hôtel",
+    imageAlt: {
+      "club-du-lac":
+        "Un lit à baldaquin et des rideaux à motifs à l’Hôtel Club du Lac Tanganyika",
+      "kiriri-garden":
+        "Une chambre avec un lit blanc et des coussins rouges au Kiriri Garden Hotel",
+      matergo: "La façade du Matergo Hotel avec ses balcons et son enseigne",
+    },
     descriptions: {
       "club-du-lac":
         "Un hôtel sur la chaussée d’Uvira, au bord du lac Tanganyika.",

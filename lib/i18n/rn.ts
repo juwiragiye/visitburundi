@@ -229,6 +229,13 @@ export const rn = {
     previewNote:
       "Uru rutonde rw’intango rukwereka imbuga z’amahoteri. Baza ihoteri nimba hari ivyumba, ibiciro vyavyo n’ingene abantu bafise ubumuga bashobora kuhagenda.",
     website: "Urubuga rw’ihoteri",
+    imageAlt: {
+      "club-du-lac":
+        "Igitanda gitwikiriye n’amarido ashushanyije muri Hôtel Club du Lac Tanganyika",
+      "kiriri-garden":
+        "Icumba kirimwo igitanda gitwikiriwe igitambara cera n’imisego itukura muri Kiriri Garden Hotel",
+      matergo: "Imbere ya Matergo Hotel, amabaraza n’icapa c’izina ry’ihoteri",
+    },
     descriptions: {
       "club-du-lac":
         "Ihoteri iri kw’ibarabara Chaussée d’Uvira, ku nkengera z’ikiyaga Tanganyika.",

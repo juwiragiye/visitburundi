@@ -57,25 +57,36 @@ export default async function HotelsPage({ params }: HotelsPageProps) {
         <ul className="mt-6 grid gap-4 md:grid-cols-3 lg:gap-6">
           {hotels.map((hotel) => (
             <li key={hotel.id}>
-              <Card className="flex h-full flex-col p-6">
-                <p className="flex items-center gap-2 text-sm text-earth">
-                  <MapPin size={16} aria-hidden="true" />
-                  {hotel.city}
-                </p>
-                <h3 className="mt-3 font-display text-3xl text-forest">
-                  {hotel.name}
-                </h3>
-                <p className="mt-3 grow text-sm leading-6 text-earth">
-                  {copy.descriptions[hotel.id]}
-                </p>
-                <a
-                  href={hotel.website}
-                  aria-label={`${copy.website} · ${hotel.name}`}
-                  className="mt-5 inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-forest underline decoration-forest/40 underline-offset-4 hover:text-warm-red"
-                >
-                  {copy.website}
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
+              <Card className="flex h-full flex-col">
+                <div className="relative aspect-[16/10] bg-sand">
+                  <Image
+                    src={hotel.image}
+                    alt={copy.imageAlt[hotel.id]}
+                    fill
+                    sizes="(min-width: 1280px) 380px, (min-width: 768px) 33vw, 100vw"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <div className="flex grow flex-col p-6">
+                  <p className="flex items-center gap-2 text-sm text-earth">
+                    <MapPin size={16} aria-hidden="true" />
+                    {hotel.city}
+                  </p>
+                  <h3 className="mt-3 font-display text-3xl text-forest">
+                    {hotel.name}
+                  </h3>
+                  <p className="mt-3 grow text-sm leading-6 text-earth">
+                    {copy.descriptions[hotel.id]}
+                  </p>
+                  <a
+                    href={hotel.website}
+                    aria-label={`${copy.website} · ${hotel.name}`}
+                    className="mt-5 inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-forest underline decoration-forest/40 underline-offset-4 hover:text-warm-red"
+                  >
+                    {copy.website}
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                </div>
               </Card>
             </li>
           ))}

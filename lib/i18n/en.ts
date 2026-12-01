@@ -228,6 +228,13 @@ export const en = {
     previewNote:
       "This starter directory links to the hotels’ own websites. Confirm availability, rates, and accessibility directly with the property.",
     website: "Hotel website",
+    imageAlt: {
+      "club-du-lac":
+        "A canopy bed and patterned curtains at Hôtel Club du Lac Tanganyika",
+      "kiriri-garden":
+        "A guest room with a white bed and red cushions at Kiriri Garden Hotel",
+      matergo: "The front of Matergo Hotel with balconies and the hotel sign",
+    },
     descriptions: {
       "club-du-lac":
         "A lakeside property on Chaussée d’Uvira, along the shore of Lake Tanganyika.",

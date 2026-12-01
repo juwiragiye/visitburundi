@@ -48,7 +48,7 @@ The header appearance control offers System, Light, and Dark. System follows the
 
 ## Hotels directory
 
-The localized Hotels page starts with three listings in Bujumbura and Gitega. Listings link to the properties’ own websites and show no prices or live availability. The hero uses a regional photograph of Lake Tanganyika.
+The localized Hotels page starts with three listings in Bujumbura and Gitega. Listings link to the properties’ own websites and show no prices or live availability. The hero uses a regional photograph of Lake Tanganyika. Each card uses a property photograph sourced from its official site for the stakeholder preview.
 
 ## Placeholder content to replace
 
@@ -71,6 +71,7 @@ The localized Hotels page starts with three listings in Bujumbura and Gitega. Li
 - [ ] Entry rules for each travel document, health requirements, transport options, connectivity, and payment availability with official providers.
 - [ ] Cultural interpretation, spelling, museum access, and performance permissions with local custodians.
 - [ ] Verify destination-level locations and access points before publishing any navigational pins. Destination cards use broad geographic regions, while the map uses the current administrative provinces.
+- [ ] Confirm usage rights and attribution for the hotel card photographs before public launch. Sources are recorded in `public/images/CREDITS.md`.
 - [ ] Confirm hotel listings and official links directly with the properties before launch.
 - [ ] Quick facts and all source links again before public launch. No numeric visitor claims, prices, phone numbers, testimonials, endorsements, or partner logos are included.
 
